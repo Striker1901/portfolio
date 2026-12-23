@@ -1,7 +1,7 @@
 /* ============================================================
    Francisco Martins — Portfolio
    Design system inspired by systematic index portfolios:
-   white field, near-black ink, orange accent, one sans family,
+   purple-black field, off-white ink, acid green accent, one sans family,
    16-column grid, oversized index numbers.
    ============================================================ */
 
@@ -55,10 +55,22 @@
 }
 
 /* ---------- Tokens ---------- */
+/* ═══ PAINEL DE CONTROLO ═══
+   Cor de fundo ................ --bg       (SEGURO MEXER)
+   Cor de acento (verde) ....... --accent   (SEGURO MEXER)
+   Cor de hover/glitch ......... --hot      (SEGURO MEXER)
+   Fundo de cartões e nav ...... --panel    (SEGURO MEXER)
+   Fundo do aviso de cookies ... --deep     (SEGURO MEXER)
+   Margem lateral do site ...... --pad      (SEGURO MEXER)
+   Tamanho e curva da parede ... AJUSTES em assets/js/works-wall.js
+   ── NÃO MEXER SEM LER: --rail-top, --nav-h-mobile (medidos a partir da nav) */
 :root {
-  --bg: #000000; /* preto absoluto (13-09-2026, era #0d0d0d) — o Francisco pediu para escurecer mais, e este valor já é o mesmo preto que o fundo do SVG "Aa" e os cartões da litet_snitt.html usam por omissão, por isso o site inteiro passa a ter um único preto, não dois */
-  --ink: #f2f2f2;
-  --accent: #ff5c00;
+  --bg: #180a2a;     /* fundo do site inteiro — roxo quase preto, tirado do esboço (23-12-2026). Mais claro = menos contraste */
+  --ink: #f2f2f2;    /* cor do texto. Mantém-na clara, o fundo é escuro */
+  --accent: #64ff00; /* verde ácido do esboço: letras, links e botões. Troca aqui e muda em todo o site */
+  --hot: #ff2bd6;    /* magenta, só para hover e glitch. Se aparecer em mais sítios, perde o efeito */
+  --panel: #24123d;  /* fundo dos cartões e da nav encolhida — um degrau acima do --bg */
+  --deep: #10061e;   /* fundo do aviso de cookies — um degrau abaixo do --bg */
   --muted: #9a9a9a;
   --line: rgba(255, 255, 255, 0.14);
 
@@ -79,6 +91,11 @@
   --nav-h-mobile: 90px; /* altura real da barra fixa em telemóvel — usado para a 1ª imagem dos case studies tocar mesmo no limite da nav, sem respiro nenhum a mais. CORRIGIDO 15-09-2026 (2ª sessão): era 78px (32px de padding-block + 44px do conteúdo mais alto + 2px de border) — mas o conteúdo mais alto real não é o botão/track (44px), é a `.lang-toggle` inteira à volta dele, que soma o seu próprio `padding:6px` nos dois lados (44+6+6=56px); medido ao vivo (getBoundingClientRect) para confirmar: 32+56+2=90px, não 78px. O gap de 15px pedido pelo Francisco só media 3px reais antes desta correcção — por isso este token, não o valor de cada regra, tinha de ser corrigido. */
   --ease: cubic-bezier(0.41, 0.67, 0, 1);
 }
+
+/* PÁGINAS DE PROJETO — fundo preto, para as imagens e quadros pretos não aparecerem recortados sobre o roxo (23-12-2026).
+   Muda só o --bg: textos, nav, rodapé e cartões vão todos buscá-lo. A home continua roxa. */
+body[data-split],
+body[data-page="photo"] { --bg: #000; }
 
 /* ---------- Reset / base ---------- */
 *,
@@ -133,7 +150,7 @@ ul {
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--bg); /* escuro sobre verde — branco não se lia */
 }
 
 /* ---------- Grid ---------- */
@@ -157,6 +174,56 @@ ul {
 .small {
   font-size: var(--text-s);
 }
+
+/* ---------- PRELOADER — a lua-circuito (23-12-2026) ----------
+   O desenho e os tempos vivem em assets/js/preloader.js (bloco AJUSTES). Aqui só estão cores e tamanhos. */
+.moon-load {
+  position: fixed; inset: 0;                  /* cobre o ecrã todo */
+  z-index: 1000;                              /* por cima da nav e do aviso de cookies */
+  background: var(--bg);                      /* a mesma cor da página, para a abertura não ter emenda */
+  cursor: pointer;                            /* um clique salta a animação */
+}
+.moon-load.is-open { background: none; pointer-events: none; } /* a página aparece entre as metades e já aceita cliques */
+.moon-load__half {
+  position: absolute; inset: 0;               /* cada metade tem o ecrã inteiro e mostra só a sua parte */
+  display: grid; place-items: center;         /* lua ao centro */
+  background: var(--bg);                      /* a "porta" */
+}
+.moon-load__half.is-top { clip-path: inset(0 0 50% 0); }    /* mostra só a parte de cima */
+.moon-load__half.is-bottom { clip-path: inset(50% 0 0 0); } /* mostra só a parte de baixo */
+.moon {
+  width: min(66vmin, 520px);                  /* tamanho da lua. Sobe 66vmin para a aproximar */
+  overflow: visible;                          /* deixa o brilho sair do desenho */
+}
+.moon__plate {
+  fill: #2a1648;                              /* peça desligada */
+  fill-rule: evenodd;                         /* fura o meio e os encaixes; sem isto não se veem os buracos */
+  transition: fill 0.22s 0.05s;               /* acende logo a seguir à corrente entrar */
+}
+.moon__maze, .moon__wire {
+  fill: none;                                 /* só linha */
+  stroke: #5b3a8a;                            /* roxo do traço, igual ao da lua desenhada */
+  stroke-width: 2;                            /* grossura do labirinto */
+  stroke-linecap: round; stroke-linejoin: round; /* pontas macias, como tinta */
+}
+.moon__wire { stroke-width: 3; }              /* os 4 circuitos principais, um pouco mais fortes */
+.moon__dots { fill: #5b3a8a; }                /* as bolinhas nos becos */
+.moon__teeth { fill: var(--accent); opacity: 0; } /* as fichas, escondidas até encaixarem */
+.moon__eye { fill: var(--bg); }               /* o centro, escuro até a lua ficar resolvida */
+.is-locked > .moon__plate { fill: #f3ebdc; }  /* anel aceso: o creme da lua do rodapé */
+.is-locked > .moon__eye { fill: var(--accent); transition: fill 0.15s 0.38s; } /* o centro acende quando a corrente lá chega */
+.is-locked > .moon__teeth { animation: tooth 0.55s ease-out; }  /* as fichas piscam quando entram no encaixe */
+@keyframes tooth { 0% { opacity: 1; fill: var(--hot); } 45% { opacity: 1; fill: var(--accent); } 100% { opacity: 0; } } /* magenta no choque, verde, e some */
+.moon__live {
+  fill: none; stroke: var(--accent); stroke-width: 5; /* a corrente verde, por cima dos circuitos */
+  stroke-linejoin: round;                     /* cantos macios */
+}
+.moon__live path {
+  stroke-dasharray: 1; stroke-dashoffset: 1;  /* linha recolhida: sem corrente */
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.3, 0, 0.3, 1); /* tempo a atravessar a peça, da ficha até ao encaixe seguinte */
+}
+.is-locked > .moon__live path { stroke-dashoffset: 0; } /* ligada */
+.moon-load.is-open .moon__teeth { animation: none; }    /* na abertura as fichas já não piscam */
 
 /* ---------- Scroll progress line ---------- */
 .progress-line {
@@ -205,109 +272,69 @@ ul {
    HOME
    ============================================================ */
 
-/* ---------- Hero — simplified: PORTFOLIO + edge actions ---------- */
-.hero {
-  position: relative; /* containing block for .hero-pixels below, which needs inset:0 to size itself off this box */
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end; /* pins the title + actions row to the bottom, like the SOLITSU hero */
-  padding: var(--pad);
-}
+/* ---------- HERO — sem altura (23-12-2026) ----------
+   Guarda só o título escondido e a âncora `#hero`: a parede de projetos começa no topo do ecrã, por trás da nav. */
+.hero { position: relative; }                 /* referência para o título escondido */
 
-/* Fine white pixel grid, brought over from the SOLITSU hero (assets/js/hero-pixels.js
-   there) and adapted 03-09-2026: reads --ink (white) instead of --c-accent (orange).
-   Tuning went through several passes the same day, ending on sparse bright
-   "sparks" over a near-invisible dim field (see the JS file's AJUSTES block)
-   plus this fade mask, brought back from the SOLITSU original — same technique,
-   same ~12% proportion top/bottom, fading the field out near the nav and near
-   the title/links so it never fights either. See assets/js/hero-pixels.js for
-   the animation itself. */
-.hero-pixels {
-  position: absolute; /* leaves normal flow, covers the section without pushing the title/links */
-  inset: 0;             /* stretches to all 4 corners of .hero — the JS reads this box's real size */
-  z-index: 0;            /* sits behind the title/actions below, which get z-index:1 */
-  pointer-events: none;  /* clicks pass through to whatever's underneath */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%); /* fades the field out near the top and bottom edges — widened from 12/88 to 28/72 for a more gradual fade, per Francisco's request */
-          mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%);
-}
-
+/* Título escondido à vista, mas lido pelo Google e pelos leitores de ecrã. Não usar `display: none`, que o apaga para todos. */
 .hero-title {
-  position: relative; /* needed for z-index below to actually apply (static elements ignore it) */
-  z-index: 1;          /* keeps the title above .hero-pixels */
-  font: 800 var(--display) / 0.95 var(--font); /* Ultrabold PP Telegraf, the site's shared display size */
-  color: var(--ink);
-  letter-spacing: -0.01em;
-  margin: 0;
+  position: absolute;                         /* não ocupa espaço */
+  width: 1px; height: 1px;                    /* tamanho mínimo que ainda conta como visível */
+  overflow: hidden;                           /* corta o texto que sobra */
+  clip-path: inset(50%);                      /* recorta-o até desaparecer */
 }
 
-.hero-actions {
-  position: relative; /* same reason as .hero-title above */
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  margin-top: 1.5rem;
-  flex-wrap: wrap;
-}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; } /* contorno para quem navega por teclado — não apagar */
 
-.hero-action--end { margin-left: auto; } /* pushes "Look down" to the right edge of the hero's padding box */
-
-.hero-action {
-  font-size: var(--text-xs);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--accent);
-  text-shadow: 0 0 8px rgba(255, 92, 0, 0.7), 0 0 18px rgba(255, 92, 0, 0.45);
-}
-
-/* WHAT  A seta SVG ao lado de "Contact me"/"Look down" — tamanho e cor
-         seguem o texto em vez de teres de os afinar à parte.
-   TERM  `1em` num `width`/`height` de SVG lê o `font-size` HERDADO do
-         elemento (aqui `.hero-action` → var(--text-xs)) — se um dia mudares
-         esse `--text-xs`, a seta acompanha sozinha, sem tocar aqui.
-   WHY   Antes eram caracteres Unicode (↙/↘) sem controlo de tamanho nem de
-         espelho — a fonte PP Telegraf não tem esses glifos e o browser
-         trocava de fonte a meio da palavra. */
-.hero-arrow {
-  width: 1em; /* acompanha o font-size do link — não precisas de mexer aqui se mudares o tamanho do texto */
-  height: 1em; /* mesma lógica do width — mantém a seta quadrada */
-  display: inline-block; /* deixa o vertical-align abaixo fazer efeito (spans/svg inline puro ignora-o) */
-  vertical-align: -0.15em; /* baixa a seta para alinhar com a linha de base do texto maiúsculo ao lado */
-}
-.hero-arrow--flip { transform: scaleX(-1); } /* espelha a MESMA seta na horizontal em vez de desenhares um 2º path — 08-09-2026: voltou a ser só horizontal (o espelho vertical de antes ficava a apontar para cima, errado); as duas setas apontam para baixo, uma para cada lado */
-
-/* ---------- Page footer — plain black, compact ---------- */
+/* ---------- RODAPÉ "SKY SWAP" (23-12-2026) ----------
+   O céu da ilustração é transparente e o fundo do rodapé é a cor da página: o texto fica "dentro" do céu.
+   TERM `container query` — o layout reage à largura do próprio rodapé e não à da janela, porque nas
+   páginas de projeto ele vive dentro da coluna que desliza, mais estreita. */
 .page-footer {
-  background: #0a0a0a;
-  color: rgba(255, 255, 255, 0.5);
-  padding: 1.6rem var(--pad);
+  container-type: inline-size;                /* liga a medição para os `@container` em baixo */
+  overflow: hidden;                           /* corta a paisagem enquanto sobe do fundo */
+  padding-top: 6rem;                          /* céu vazio antes do texto. Sobe para mais respiro */
+  background: var(--bg);                      /* o céu. Tem de ser igual ao fundo da página, senão nota-se a emenda */
+  color: var(--muted);                        /* cinza do texto secundário */
 }
-
 .pf-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.7rem 2rem;
+  display: grid;                              /* marca em cima, links em baixo (ecrãs estreitos) */
+  gap: 3rem 2rem;                             /* espaço entre linhas e entre colunas */
+  padding-inline: var(--pad);                 /* mesma margem lateral do site */
+  margin-bottom: 2.5rem;                      /* distância à paisagem */
 }
-
-.pf-links {
-  display: flex;
-  gap: 1.4em;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.65);
+.pf-name { color: var(--ink); font-size: 1.6rem; font-weight: 800; line-height: 1.1; } /* o nome, em destaque */
+.pf-contact {
+  display: inline-block;                      /* aceita margem por cima */
+  margin-top: 1.4rem;                         /* distância ao texto */
+  color: var(--accent);                       /* verde, para se ler como ação */
+  text-decoration: underline;                 /* mostra que é link sem depender da cor */
+  text-underline-offset: 0.3em;               /* afasta o sublinhado do texto */
 }
-
-.pf-links a:hover { color: var(--accent); }
-
+.pf-contact:hover { color: var(--hot); }      /* magenta ao passar o rato */
+.pf-nav {
+  display: grid;                              /* as três listas de links */
+  grid-template-columns: repeat(2, 1fr);      /* duas colunas em ecrãs estreitos */
+  gap: 2rem;                                  /* espaço entre listas */
+}
+.pf-nav > :first-child { grid-row: span 2; }  /* os projetos ocupam a coluna esquerda toda; Social encaixa por baixo de Pages */
+.pf-title { margin-bottom: 0.9rem; color: var(--ink); font-weight: 800; } /* título de cada lista */
+.pf-links { display: grid; justify-items: start; gap: 0.55rem; }          /* um link por linha; sobe o gap para os afastar */
+.pf-links a:hover, .pf-links [aria-current] { color: var(--accent); }     /* acende no hover e na página onde já estás */
+.pf-brand { display: flex; flex-direction: column; align-items: flex-start; } /* nome, contacto e créditos no mesmo bloco */
 .pf-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3em 2em;
-  font-size: var(--text-s);
+  display: grid; gap: 0.3rem;                 /* um por linha */
+  margin-top: 1.4rem;                         /* distância mínima ao contacto */
+  font-size: var(--text-s);                   /* tamanho pequeno do site */
+}
+.pf-land, .pf-land img { display: block; width: 100%; height: auto; } /* de borda a borda, sem deformar */
+
+/* A partir de 760px de rodapé: marca à esquerda, três listas à direita. */
+@container (min-width: 760px) {
+  .pf-inner { grid-template-columns: 1fr 1.4fr; }     /* sobe 1.4 para dar mais largura às listas */
+  .pf-meta { margin-top: auto; }                      /* desce até à base do bloco, alinhado com o último projeto da lista */
+  .pf-nav { grid-template-columns: repeat(3, auto); justify-content: space-between; } /* três listas lado a lado */
+  .pf-nav > :first-child { grid-row: auto; }          /* aqui já não precisa de duas linhas */
 }
 
 /* ---------- Cookie consent banner ---------- */
@@ -317,7 +344,7 @@ ul {
   bottom: var(--pad);
   z-index: 70;
   max-width: 22rem;
-  background: #0a0a0a;
+  background: var(--deep);
   border: 1px solid var(--line);
   padding: 1.2rem;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
@@ -346,7 +373,7 @@ ul {
   background: var(--accent);
   color: #0a0a0a;
 }
-.cookie-banner__accept:hover { background: #ff7a33; }
+.cookie-banner__accept:hover { background: #9bff5c; }
 .cookie-banner__reject {
   background: transparent;
   border-color: var(--line);
@@ -362,43 +389,7 @@ ul {
   color: inherit;
   cursor: pointer;
 }
-.pf-links .pf-cookie-settings:hover { color: var(--accent); }
-
-/* ---------- Fixed work list (desktop) ---------- */
-.work-list {
-  position: fixed;
-  top: 50%;
-  right: var(--pad);
-  transform: translateY(-50%);
-  z-index: 40;
-  text-align: right;
-  font-size: var(--text-s);
-  font-weight: 400;
-  line-height: 1.7;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.5s var(--ease);
-}
-
-.work-list.is-shown {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.work-list a {
-  display: block;
-  color: var(--muted);
-}
-
-.work-list a:hover,
-.work-list a.is-active {
-  color: var(--accent);
-}
-
-.work-list a.is-active::before {
-  content: "▸ ";
-  font-size: 0.7em;
-}
+.pf-cookie-settings:hover { color: var(--accent); }
 
 /* ---------- Coluna de projectos (páginas de case study) ----------
    WHAT  A coluna de cartões encostada à direita nas 6 páginas de case study, para
@@ -441,15 +432,15 @@ ul {
   padding-inline: 0.6rem;             /* respiro interno dos lados — separado do de cima/baixo para poder ajustar a altura sem alargar o cartão */
   border: 1px solid var(--line);      /* contorno ténue — é o que separa o cartão do fundo quase preto da página */
   border-radius: 10px;                /* cantos arredondados, um pouco menores que os 12px das imagens grandes */
-  background: #141414;                /* mesmo cinzento da pastilha da nav — o cartão lê-se como "chapa" sobre o fundo #0d0d0d */
+  background: var(--panel);                /* mesmo cinzento da pastilha da nav — o cartão lê-se como "chapa" sobre o fundo #0d0d0d */
   color: var(--ink);                  /* cor de texto base; a descrição baixa para --muted mais abaixo */
   text-decoration: none;              /* tira o sublinhado do link — o cartão inteiro já se lê como clicável */
   transition: border-color 0.35s var(--ease), background 0.35s var(--ease); /* suaviza o hover; baixa os tempos para uma reacção mais seca */
 }
 
 .rail-card:hover {
-  border-color: var(--accent);        /* o contorno acende-se a laranja no hover — o mesmo sinal que o .work-list já usa */
-  background: #1a1a1a;                /* chapa ligeiramente mais clara, para o cartão "subir" sem precisar de sombra */
+  border-color: var(--accent);        /* o contorno acende-se com o acento no hover */
+  background: #2f1a4d;                /* chapa ligeiramente mais clara, para o cartão "subir" sem precisar de sombra */
 }
 
 .rail-card:hover .rail-title {
@@ -526,13 +517,13 @@ ul {
 /* WHAT  O cartão da página em que já estás: continua visível na lista (para se
          perceber onde se está no conjunto) mas deixa de ser um link. */
 .rail-card.is-current {
-  border-color: var(--accent);        /* contorno laranja permanente — marca a posição actual sem precisar de texto extra */
-  background: #181818;                /* chapa um pouco mais clara que a dos outros, para se destacar parado */
+  border-color: var(--accent);        /* contorno verde permanente — marca a posição actual sem precisar de texto extra */
+  background: #2f1a4d;                /* chapa um pouco mais clara que a dos outros, para se destacar parado */
   cursor: default;                    /* cursor normal: sinaliza que não há nada para clicar */
 }
 
 .rail-card.is-current .rail-title {
-  color: var(--accent);               /* o nome fica laranja, igual ao estado de hover dos outros cartões */
+  color: var(--accent);               /* o nome fica verde, igual ao estado de hover dos outros cartões */
 }
 
 .rail-card.is-current .rail-mark,
@@ -681,150 +672,83 @@ body[data-split] .case-scroll .grid {
   }
 }
 
-/* ---------- Work index ---------- */
-.works {
-  padding-top: 25px; /* breathing room below the dark hero */
-  padding-bottom: 6vh;
+/* ---------- PAREDE DE PROJETOS (23-12-2026) ----------
+   Base: uma grelha simples e quadrada, que funciona sem JavaScript. O works-wall.js junta a classe
+   `.is-3d` e só então os ecrãs passam a flutuar numa parede curva que se arrasta. */
+.wall { position: relative; padding: 4rem var(--pad) 0; } /* referência para a dica e margens da grelha simples */
+.wall__hint { display: none; }                /* a dica "arrasta" só faz sentido em 3D, ver em baixo */
+.wall__list {
+  display: grid;                              /* a grelha simples */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); /* quantos couberem, com 260px no mínimo */
+  gap: 3rem 2rem;                             /* espaço entre linhas e entre colunas */
 }
 
-.work-entry {
-  margin-bottom: 16vh;
-  row-gap: 1.2rem;
+/* Um ecrã: imagem quadrada, nome e disciplina. */
+.tile { display: block; }                     /* o cartão inteiro é clicável */
+.tile__screen {
+  display: block;                             /* um <span> não aceita tamanho sem isto */
+  position: relative;                         /* referência para o vídeo, que cobre a imagem */
+  aspect-ratio: 1;                            /* quadrado. `4 / 3` deixaria de ser */
+  overflow: hidden;                           /* corta o que sair do quadrado */
+  margin-bottom: 0.7rem;                      /* distância até ao nome */
+  outline: 1px solid var(--line);             /* aresta ténue, para as imagens pretas não se perderem no fundo */
+  transition: outline-color 0.2s, box-shadow 0.2s; /* rapidez do hover */
+}
+.tile__screen img, .tile__screen video {
+  position: absolute; inset: 0;               /* imagem e vídeo sobrepostos no mesmo sítio */
+  width: 100%; height: 100%;                  /* enchem o quadrado */
+  object-fit: cover;                          /* corta em vez de deformar */
+}
+.tile__name, .tile__disc { display: block; }  /* um por linha */
+.tile__name { font-weight: 800; line-height: 1.25; } /* nome em destaque */
+.tile:hover, .tile:focus-visible { color: var(--accent); } /* o nome acende */
+.tile:hover .tile__screen, .tile:focus-visible .tile__screen {
+  outline-color: var(--accent);               /* a aresta acende */
+  box-shadow: 10px 10px 0 var(--hot);         /* a mesma sombra magenta das letras. Desvio direita/baixo */
 }
 
-.work-entry .work-no {
-  grid-column: 1 / 3;
-  font-size: var(--num);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.01em;
+/* Modo 3D. TERM `perspective` — a distância do olho ao plano: valores baixos exageram o 3D.
+   É escrita pelo works-wall.js (ajuste EYE), porque depende da largura do ecrã. */
+.wall.is-3d { padding: 0; }                   /* a parede vai de borda a borda */
+.wall.is-3d .wall__stage {
+  position: relative;                         /* referência para os ecrãs */
+  height: 100vh;                              /* reserva para browsers sem `svh` */
+  height: 100svh;                             /* a parede enche o ecrã. Baixa para uma faixa mais curta */
+  overflow: hidden;                           /* reserva para browsers sem `clip` */
+  overflow: clip;                             /* esconde o que passa das bordas, sem criar scroll */
+  touch-action: pan-y;                        /* no telemóvel, deslizar na vertical continua a fazer scroll da página */
+  cursor: grab;                               /* mão aberta: diz que se arrasta */
+  user-select: none; -webkit-user-select: none; /* arrastar não seleciona texto */
 }
-
-.work-entry .work-head {
-  grid-column: 3 / 8;
-  align-self: end;
-  padding-bottom: 0.4em;
+.wall.is-3d .wall__stage.is-dragging { cursor: grabbing; } /* mão fechada enquanto arrasta */
+.wall.is-3d .is-dragging .tile { pointer-events: none; }   /* sem hovers a piscar durante o arrasto */
+.wall.is-3d .wall__list {
+  display: block;                             /* desliga a grelha simples */
+  position: absolute; left: 50%; top: 50%;    /* o ponto zero da parede é o centro do ecrã */
+  transform-style: preserve-3d;               /* mantém a profundidade dos ecrãs; sem isto ficam achatados */
 }
-
-.work-entry .work-title {
-  font-size: var(--text-l);
-  font-weight: 400;
-  line-height: 1.2;
+.wall.is-3d .wall__item {
+  position: absolute;                         /* cada ecrã é colocado pelo JS */
+  width: var(--tile);                         /* tamanho escrito pelo works-wall.js — muda lá, nos AJUSTES */
+  will-change: transform;                     /* avisa o browser que isto se mexe, para ficar fluido */
 }
-
-.work-entry .work-disc {
-  margin-top: 0.2em;
+.wall.is-3d .tile__disc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* uma linha só, para todos terem a mesma altura */
+.wall.is-3d::after {
+  content: "";                                /* obrigatório para o ::after existir */
+  position: absolute; inset: -2px 0;          /* cobre a parede toda e mais 2px em cima e em baixo, para não sobrar uma linha dos projetos cortados */
+  pointer-events: none;                       /* não bloqueia o arrasto */
+  background: linear-gradient(to bottom, var(--bg) 1%, transparent 14%, transparent 84%, var(--bg) 98%); /* fica sólido um pouco antes das bordas. Sobe 14% e baixa 84% para esbater mais */
 }
-
-.work-entry .work-img {
-  position: relative;
-  overflow: hidden;
+.wall.is-3d .wall__hint {
+  display: block;                             /* mostra a dica */
+  position: absolute; left: 50%; bottom: 1.6rem; z-index: 1; /* ao centro, em baixo, por cima do esbatido */
+  transform: translateX(-50%);                /* centra pelo meio da caixa e não pela borda */
+  padding: 0.7em 1.2em;                       /* ar à volta do texto */
+  background: var(--accent); color: var(--bg); /* etiqueta verde com texto escuro */
+  pointer-events: none;                       /* deixa arrastar através dela */
+  transition: opacity 0.4s;                   /* rapidez com que desaparece */
 }
-
-/* WHAT  Cartão branco atrás do símbolo do Xadrez (04-09-2026, troca PNG→SVG).
-   TERM  O PNG antigo tinha o fundo branco "queimado" nos próprios píxeis
-         (RGB opaco); o SVG novo só tem o traço — sem isto, o traço quase
-         preto (#020302) ficava invisível sobre o fundo quase-preto da
-         página (#0d0d0d).
-   WHY   Reproduz o mesmo cartão de marca que o Poliempreende já tem (a cor
-         de fundo dele também vem queimada no próprio ficheiro), só que aqui
-         a cor tem de vir do CSS porque o ficheiro é vector transparente.
-   TERM  Selector actualizado de `.we-4` para `.we-3` (13-09-2026), depois para `.we-5` (23-11-2026, PadelGOD+Smooth entraram em 01/02) — o Xadrez
-         mudou de posição no reordenamento do índice, e este selector segue o
-         PROJECTO, não o número antigo. */
-.we-5 .img-a { background: #fff; }
-
-.work-entry .work-img img {
-  transition: transform 0.8s var(--ease);
-}
-
-.work-entry:hover .work-img img {
-  transform: scale(1.03);
-}
-
-/* WHAT  Filme PadelGOD no índice da home (23-11-2026) — um <video> no lugar da imagem.
-   TERM  Mesmas regras do `<img>` acima: enche a largura da coluna, altura automática, e o
-         mesmo zoom suave ao passar o rato. `display:block` tira o espaço fantasma por baixo. */
-.work-entry .work-img video {
-  display: block;                       /* sem a linha em branco que elementos inline deixam por baixo */
-  width: 100%;                          /* enche a coluna, como as imagens */
-  height: auto;                         /* altura segue a proporção 16:9 do filme */
-  transition: transform 0.8s var(--ease); /* mesma suavidade do zoom das imagens */
-}
-.work-entry:hover .work-img video {
-  transform: scale(1.03);               /* zoom ao passar o rato — tira esta regra para não haver zoom */
-}
-
-/* WHAT  Mesmas regras acima, mas para `<svg>` — a miniatura "Litet Snitt" no
-         work-index é o SVG do specimen inline (ver litet_snitt.html), não um
-         `<img>`, por isso não herda nem o tamanho (`img{}` no topo do
-         ficheiro) nem o hover-zoom sem estas duas linhas extra. */
-.work-entry .work-img svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  transition: transform 0.8s var(--ease);
-}
-
-.work-entry:hover .work-img svg {
-  transform: scale(1.03);
-}
-
-.work-entry:hover .work-title {
-  color: var(--accent);
-}
-
-/* varied image placements, set per entry */
-.work-entry .img-a { margin-top: 2.5rem; }
-.work-entry .img-b { margin-top: 2.5rem; }
-
-/* All entries (01–07, incl. Photography as 07 — renumbered 23-11-2026) share the Poliempreende two-image layout */
-.we-1 .img-a,
-.we-2 .img-a,
-.we-3 .img-a,
-.we-4 .img-a,
-.we-5 .img-a,
-.we-6 .img-a,
-.we-7 .img-a { grid-column: 3 / 10; }
-
-.we-1 .img-b,
-.we-2 .img-b,
-.we-3 .img-b,
-.we-4 .img-b,
-.we-5 .img-b,
-.we-6 .img-b,
-.we-7 .img-b { grid-column: 11 / 16; align-self: end; }
-
-/* WHAT  `.img-a` já não é um ícone transparente pequeno a flutuar — é agora um
-         cartão branco opaco (mesmo tratamento do `xadrez-symbol.png` atual),
-         por isso já não deve esticar para a altura toda da linha (herdada por
-         omissão do grid, para bater certo com o `.img-b` mais alto ao lado) e
-         sobrar espaço preto vazio à volta dele.
-   TERM  `align-self: start` tira este item do stretch por omissão do grid —
-         a caixa passa a ter só a altura natural da imagem, alinhada ao topo
-         da linha (mesmo topo do `.img-b`), sem sobra nem recorte.
-   WHY   Pedido do Francisco 04-09-2026: "make it aligned and the same size" —
-         a caixa vazia à volta do cartão branco lia mal ao lado do `.img-b`;
-         o antigo comentário (ícone transparente a "flutuar", centrado de
-         propósito) já não se aplica com o cartão opaco de hoje.
-   TERM  Selector actualizado de `.we-4` para `.we-3` (13-09-2026), depois `.we-5` (23-11-2026) — segue o
-         Xadrez para a sua nova posição no índice. */
-.we-5 .img-a {
-  align-self: start;
-}
-
-/* WHAT  Mesmo tratamento acima, para o cartão amarelo do Poliempreende (11-09-2026).
-   TERM  `align-self: start` (ver comentário completo em `.we-5 .img-a` acima) tira o
-         item do stretch por omissão do grid. Selector actualizado de `.we-1` para
-         `.we-2` (13-09-2026), depois `.we-4` (23-11-2026) — segue o Poliempreende para a sua nova posição.
-   WHY   `poli-symbol-wide.svg` (ver index.html) tem agora um canvas retângulo, não
-         quadrado — sem isto, o grid volta a esticar a caixa para a altura da linha
-         (ditada pelo `.img-b` mais alto ao lado), reintroduzindo o mesmo espaço vazio
-         por baixo da imagem que este truque já resolveu para o Xadrez, só que desta
-         vez visível a sério, porque o cartão é amarelo opaco em vez de preto. */
-.we-4 .img-a {
-  align-self: start;
-}
+.wall.is-3d.was-dragged .wall__hint { opacity: 0; } /* sai depois do primeiro arrasto */
 
 /* ---------- Photography teaser ---------- */
 .photography {
@@ -849,32 +773,53 @@ body[data-split] .case-scroll .grid {
   font-weight: 400;
 }
 
-/* ---------- About ---------- */
+/* ---------- SOBRE — a frase que passa por mim (23-12-2026) ----------
+   TERM `vw` — percentagem da largura do ecrã. Está quase tudo em `vw` para a composição crescer inteira,
+   como um cartaz, sem as letras saírem do sítio em relação ao retrato.
+   Ordem das camadas: 1 "Designer" · 2 retrato · 3 frase da frente e textos. */
 .about {
-  padding-top: 8vh;
-  padding-bottom: 14vh;
-  row-gap: 4rem;
+  position: relative;                         /* referência para todas as peças */
+  height: 56.5vw;                             /* altura do cartaz: cabe num ecrã de portátil. Sobe para afastar as duas linhas */
+  margin-top: 9vw;                            /* ar depois da parede de projetos */
+  overflow: hidden; overflow: clip;           /* corta as linhas enquanto entram de lado */
 }
-
-.about .about-text {
-  grid-column: 3 / 10;
-  max-width: 62ch;
+.about__title { display: contents; font-weight: 800; } /* a caixa do título não conta; cada linha posiciona-se sozinha */
+.about__back, .about__front {
+  position: absolute; left: 0; right: 0;      /* de margem a margem */
+  text-align: center; white-space: nowrap;    /* sempre uma linha */
+  line-height: 0.8; letter-spacing: -0.035em; /* letras justas, como um logótipo */
 }
-
-.about .about-text p + p {
-  margin-top: 1.2em;
+.about__back { z-index: 1; top: 0.5vw; left: -1.4vw; font-size: 23.75vw; color: #f3ebdc; }   /* atrás do retrato, no creme da lua */
+.about__front { z-index: 3; bottom: 3.8vw; font-size: 13.35vw; color: var(--accent); } /* à frente do retrato */
+[data-lang="pt"] .about__front { font-size: 9.45vw; bottom: 5vw; }     /* a frase portuguesa é mais comprida */
+.about__link {
+  position: absolute; z-index: 3; left: 64vw; top: 37.4vw; /* a ponte, mesmo antes da frase da frente */
+  font-size: 2.8vw; line-height: 1;
 }
-
-.about .about-photo {
-  grid-column: 11 / 16;
-  align-self: start;
+.about__me {
+  position: absolute; z-index: 2; bottom: -3.3vw; left: 50%; /* ao centro */
+  width: 44vw; translate: -50% 0;             /* `translate` à parte, porque o GSAP usa o `transform` */
+  pointer-events: none;                       /* não atrapalha a seleção do texto */
+  -webkit-mask-image: linear-gradient(#000 84%, transparent 97%); mask-image: linear-gradient(#000 84%, transparent 97%); /* o tronco dissolve-se no fundo em vez de acabar numa linha */
 }
+.about__text {
+  position: absolute; z-index: 3; top: 23.2vw; /* entre as duas linhas grandes */
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.8vw; /* dois parágrafos lado a lado */
+  font-size: clamp(12.5px, 1.03vw, 20px); line-height: 1.45; /* cresce com o cartaz */
+}
+.about__text--left { left: var(--pad); right: 60.5vw; }   /* do lado esquerdo até ao cabelo */
+.about__text--right { left: 64vw; right: var(--pad); }  /* do cabelo até à margem direita */
 
-/* Cabeçalho "06 / About / Designer" (15-09-2026) — só existe em telemóvel,
-   ver a media query móvel para o `display` real e os valores visuais; aqui
-   fica só escondido por omissão, para nunca aparecer no desktop. */
-.about-no, .about-head {
-  display: none;
+/* Abaixo de 1000px não há espaço ao lado do retrato: o cartaz fica em cima e os textos por baixo. */
+@media (max-width: 1000px) {
+  .about { height: auto; margin-top: 18vw; padding: 108vw var(--pad) 0; } /* 108vw = altura do cartaz */
+  .about__back { top: 0; }
+  .about__front { bottom: auto; top: 88vw; }
+  [data-lang="pt"] .about__front { bottom: auto; top: 90vw; }
+  .about__link { left: var(--pad); top: 81vw; font-size: 5.4vw; }
+  .about__me { bottom: auto; top: 1vw; width: 94vw; } /* o cabelo toca no "g", como no computador */
+  .about__text { position: relative; top: auto; left: auto; right: auto; grid-template-columns: 1fr; gap: 1.1em; font-size: var(--text-m); }
+  .about__text + .about__text { margin-top: 1.1em; }
 }
 
 /* ---------- Contact ---------- */
@@ -905,27 +850,6 @@ body[data-split] .case-scroll .grid {
   font-size: var(--text-s);
   font-weight: 400;
 }
-
-.site-footer {
-  grid-column: 1 / 17;
-  display: grid;
-  grid-template-columns: subgrid;
-  row-gap: 0.5em;
-  margin-top: 8vh;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--line);
-  font-size: var(--text-xs);
-  color: var(--muted);
-}
-
-/* © left (col 1), Lisbon under the header name (col 5), credit right */
-.site-footer span:nth-child(1) { grid-column: 1 / 5; }
-.site-footer span:nth-child(2) { grid-column: 5 / 9; }   /* 23-11-2026: era 5/12 — encolheu para dar lugar ao link da Orbikun */
-.site-footer span:nth-child(3) { grid-column: 12 / 17; text-align: right; }
-.site-footer span:nth-child(4) { grid-column: 9 / 12; }  /* 23-11-2026: link orbikun.com, entre a localização e o crédito */
-.site-footer span { grid-row: 1; }                       /* tudo na mesma linha — sem isto o 4º item (coluna 9) caía para uma 2ª linha */
-.site-footer a { color: inherit; }                       /* o link herda o cinza do rodapé em vez do azul de link por omissão */
-.site-footer a:hover { color: var(--accent); }           /* laranja ao passar o rato, como os outros links do site */
 
 /* ============================================================
    CASE / GALLERY PAGES
@@ -1054,17 +978,10 @@ body[data-split] .case-scroll .grid {
          Aa should be too". Antes disto os dois blocos eram só texto plano com um
          fio a toda a largura por cima/baixo do par; agora cada metade tem o seu
          próprio fundo/contorno/canto, como o `.rail-card`. */
-/* WHAT  Fundo do cartão: passou por `#141414`, depois `var(--bg)` quando `--bg` ainda
-         era `#0d0d0d` (mais claro que o `<rect>` sem `fill` do SVG "Aa", que por
-         omissão do próprio SVG é preto absoluto), depois `#000` fixo para bater certo
-         com essa referência. Agora que `--bg` do :root passou a ser `#000` também
-         (13-09-2026, pedido do Francisco para escurecer o site inteiro), os dois
-         voltam a ser o mesmo valor — `var(--bg)` volta a usar-se aqui em vez do `#000`
-         fixo, para não haver dois sítios a repetir o mesmo preto à mão. */
 .case-text .text-pair .text-block {
   grid-column: auto;                  /* anula o `1/17` que o .text-block ganha quando está solto no .case-text */
   display: block;                     /* dentro do cartão o texto empilha-se normalmente (etiqueta, depois parágrafo) */
-  background: var(--bg);              /* preto absoluto — agora é o mesmo valor do token da página, ver WHAT acima */
+  background: #000;                   /* preto fixo — tem de bater com o preto do SVG "Aa" ao lado; o --bg agora é roxo */
   border: 1px solid var(--line);      /* contorno ténue — sozinho, define onde o cartão começa e acaba */
   border-radius: 12px;                /* raio das imagens grandes da página (.case-img), maior que o do .rail-card (10px) por ser um cartão maior */
   padding: 2rem;                      /* respiro interno do cartão — sobe/desce para mais ou menos ar à volta do texto */
@@ -1435,14 +1352,6 @@ body[data-page="photo"] .case-nav {
   display: none;
 }
 
-.case-footer {
-  padding-bottom: 2rem;
-}
-
-.case-footer .site-footer {
-  margin-top: 4vh;
-}
-
 /* ============================================================
    PHOTOGRAPHY INDEX
    ============================================================ */
@@ -1515,10 +1424,6 @@ body[data-page="photo"] .case-nav {
     --pad-mobile-content: 10px; /* margem lateral do CONTEÚDO em telemóvel (15-09-2026, pedido do Francisco) — era 5px, +5px a pedido dele na mesma sessão. Token à parte de `--pad`, de propósito: `--pad` também é lido em nav.css para o padding interno da nav (logo/hambúrguer), e o Francisco confirmou que a nav fica tal como está, não encolhe também. Só as regras de conteúdo abaixo (`.grid`, a rail, o banner de cookies) passam a usar este token novo. */
   }
 
-  .work-list {
-    display: none;
-  }
-
   /* WHAT  Margem lateral do site inteiro em telemóvel, reduzida para 5px.
      TERM  `.grid` (regra base, linha ~131) é a classe que dá o padding
            lateral a quase todas as secções do site (hero, índice de
@@ -1560,81 +1465,11 @@ body[data-page="photo"] .case-nav {
     margin-top: 6vh;
   }
 
-  /* WHAT  Esconde a hero por completo em telemóvel — a secção seguinte
-           (`.works`, o índice de projectos) passa a ser a primeira coisa
-           visível ao abrir o site.
-     TERM  `display:none` tira o elemento do layout inteiramente (diferente de
-           `visibility:hidden`, que só o torna invisível mas continua a ocupar
-           espaço) — por isso `.works` sobe automaticamente para o topo, sem
-           precisar de mais nenhuma regra.
-     WHY   Pedido do Francisco 15-09-2026: "já mostrar os case studies" no
-           telemóvel, sem a hero pelo meio. O canvas `.hero-pixels` (animação
-           de fundo, hero-pixels.js) já pausa sozinho via IntersectionObserver
-           quando a hero não está visível — não precisa de nenhuma alteração
-           aqui, um elemento `display:none` nunca conta como "visível". */
-  .hero {
-    display: none;
-  }
-
-  /* WHAT  Dá à `.works` o respiro de topo que precisa AGORA que é a 1ª coisa
-           visível na página — reaproveita `--nav-h-mobile` (:root, criado
-           para o `.case-lead` dos case studies) para saber a altura real da
-           barra fixa, em vez de adivinhar outro número.
-     TERM  Regra base (linha ~658): `padding-top:25px` — pensado só como
-           respiro visual "logo a seguir à hero", nunca precisou de vencer a
-           barra fixa porque a hero (secção inteira) já a tinha deixado para
-           trás muito antes de `.works` aparecer no ecrã.
-     WHY   Bug real, apanhado num telemóvel real 15-09-2026: com a hero
-           escondida (regra acima), `.works` passou a ser o 1º elemento da
-           página — os 25px sozinhos não chegam para vencer a barra fixa
-           (~78px), por isso o título "01 Litet Snitt" (a 1ª entrada do
-           índice) nascia mesmo POR BAIXO da barra opaca, escondido — só a
-           partir da 2ª entrada é que o índice já ia longe o suficiente para
-           aparecer. Confirmado por medição directa (não só visual): o título
-           tinha `is-visible`/`opacity:1`, não era um bug do sistema de
-           reveal — era mesmo a posição, tapada pela barra por cima. */
-  .works {
-    padding-top: calc(var(--nav-h-mobile) + 15px); /* era +25px — Francisco pediu um respiro mais pequeno (15px) entre a nav e o "01 Litet Snitt" */
-    padding-bottom: 0; /* WHAT/WHY: bug real 15-09-2026 — esta folga (6vh na regra base) só fazia sentido depois da ÚLTIMA entrada (05 Photography), mas ali quem já dá espaço a sério é o `margin-bottom:10vh` do próprio `.work-entry` — o MESMO valor usado entre TODAS as entradas. Somar as duas fazia o intervalo até ao About ficar bem maior do que qualquer intervalo entre projectos (194.9px medido, contra 81.2px normal). Zerada aqui, sobra só o margin-bottom da última entrada — igual a todos os outros intervalos. */
-  }
-
-  .hero-meta {
-    margin-top: 2.5rem;
-  }
-
-  .hero-meta .m-based,
-  .hero-meta .m-current {
-    grid-column: 1 / 17;
-  }
-
-  .work-entry {
-    margin-bottom: 10vh;
-  }
-
-  .work-entry .work-no {
-    grid-column: 1 / 4;
-  }
-
-  .work-entry .work-head {
-    grid-column: 4 / 17;
-  }
-
-  .we-1 .img-a, .we-2 .img-a, .we-3 .img-a, .we-4 .img-a, .we-5 .img-a,
-  .we-6 .img-a, .we-7 .img-a {
-    grid-column: 1 / 17;
-    margin-top: 1.5rem;
-  }
-
-  /* Drop the second image on the six design projects (01–06) */
-  .we-1 .img-b, .we-2 .img-b, .we-3 .img-b, .we-4 .img-b, .we-5 .img-b, .we-6 .img-b {
-    display: none;
-  }
-
-  /* Photography (07): keep the second photo, but full content-width too */
-  .we-7 .img-b {
-    grid-column: 1 / 17;
-    margin-top: 1rem;
-  }
+  .page-footer { padding-top: 4rem; }                     /* menos céu vazio antes do texto */
+  .pf-inner { padding-inline: var(--pad-mobile-content); }/* mesma margem do resto do conteúdo */
+  .wall { padding-inline: var(--pad-mobile-content); }    /* mesma margem do resto do conteúdo */
+  .wall.is-3d { padding: 0; }                             /* em 3D continua de borda a borda */
+  .wall.is-3d .wall__stage { height: 78svh; }             /* mais baixa que o ecrã, para sobrar página onde fazer scroll */
 
   .photography .photo-a {
     grid-column: 1 / 12;
@@ -1650,105 +1485,8 @@ body[data-page="photo"] .case-nav {
   }
 
   /* tighten the gap between the "Bio" label and the text on mobile */
-  /* WHAT  O respiro entre o cabeçalho "06/About/Designer" e a foto, e entre a
-           foto e o texto, passa a usar os MESMOS valores que uma entrada do
-           índice de trabalhos (.work-entry) já usa para o seu próprio
-           cabeçalho→imagem — não valores inventados à parte.
-     WHY   Bug real, apanhado ao vivo 15-09-2026: `row-gap:2rem` (32px) aqui
-           + `margin-top:2rem` (32px) no `.about-photo` logo abaixo somavam
-           64px — quase o dobro dos 43.2px que uma entrada normal usa entre
-           o seu número/título e a sua imagem (`.work-entry{row-gap:1.2rem}`
-           + `.we-N .img-a{margin-top:1.5rem}`). Trocado para os mesmos
-           1.2rem aqui. */
-  .about {
-    row-gap: 1.2rem; /* era 2rem */
-    padding-top: 0; /* era 8vh (regra base) — bug real 15-09-2026: esse respiro só fazia sentido no desktop, onde nada mais separa o About da secção anterior; em telemóvel o último `.work-entry` (05 Photography) já traz o seu próprio margin-bottom:10vh, o MESMO valor usado entre todas as entradas — somar +8vh aqui tornava só este intervalo maior que todos os outros. Ver também `.works{padding-bottom:0}` (mesma correcção, o outro lado do mesmo intervalo). */
-  }
-
-  .about .about-text {
-    grid-column: 1 / 17;
-    margin-top: 0.25rem;
-  }
-
-  /* portrait fills the content width (equal --pad gutters both sides) */
-  /* WHAT  Só em telemóvel, a foto passa a aparecer ANTES do texto na pilha.
-     TERM  `order:-1` muda só a ORDEM VISUAL dentro do `.about` (que é
-           `display:grid` — ver `.grid` no topo do ficheiro), sem tocar no
-           HTML: `.about-text` continua antes de `.about-photo` no DOM
-           (importante para leitores de ecrã/SEO), o `order` é só de pintura.
-           Em desktop, `.about-text`/`.about-photo` são posicionados por
-           `grid-column` fixo (não por ordem), por isso este `order` não tem
-           qualquer efeito lá — fica só dentro desta media query.
-     WHY   Pedido do Francisco 15-09-2026: imagem primeiro, depois o texto, em
-           telemóvel. */
-  .about .about-photo {
-    grid-column: 1 / 17;
-    margin-top: 1.5rem; /* era 2rem — mesmo valor que `.we-N .img-a` usa (linha ~1552), completa o mecanismo de cima: row-gap(1.2rem)+margin-top(1.5rem)=43.2px, igual ao de uma entrada normal */
-    order: -1;
-  }
-
-  /* WHAT  Mostra o cabeçalho "06 / About / Designer" só aqui, em telemóvel —
-           reaproveita os valores visuais de `.work-no`/`.work-title`/
-           `.work-disc` (número grande, título 18px, subtítulo maiúsculo
-           esbatido) sem reutilizar essas classes: elas só têm estilo dentro
-           de `.work-entry` (ver `.work-entry .work-no` etc.), e `.about` não
-           é um `.work-entry` — copiar os VALORES para classes novas evita
-           ter de restruturar a grelha do `.about` só para herdar estilo.
-     TERM  `order:-2` (mais negativo que o `-1` da foto, logo acima) põe este
-           cabeçalho ANTES da foto na pilha — a ordem final fica
-           número/título/subtítulo → foto → texto, tal como uma entrada do
-           índice mostra número/título/subtítulo e só depois as imagens.
-     WHY   Pedido do Francisco 15-09-2026: "um número e título e subtítulo...
-           just like every other one" — mesma leitura visual do índice de
-           trabalhos, aplicada ao Bio. */
-  .about-no {
-    display: block;
-    grid-column: 1 / 4;  /* era 1/3 (o valor de DESKTOP de .work-entry .work-no) — estreito de mais em telemóvel, o "06" a 40px (var(--num) nesta media query) transbordava para a coluna do título. .work-entry .work-no usa 1/4 aqui (linha ~1515), não 1/3 */
-    order: -2;
-    font-size: var(--num);
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.01em;
-  }
-
-  .about-head {
-    display: block;
-    grid-column: 4 / 17; /* era 3/8 (também o valor de desktop) — mesma correcção, e sobrepunha-se à coluna do número. .work-entry .work-head usa 4/17 aqui (linha ~1519) */
-    align-self: end;     /* copiado de .work-entry .work-head (linha ~677) — sem isto o título ficava colado ao TOPO do número em vez de à base, como nas outras entradas */
-    padding-bottom: 0.4em; /* mesma origem — o pequeno ajuste óptico que acompanha align-self:end */
-    order: -2;
-  }
-
-  .about-title {
-    font-size: var(--text-l);
-    font-weight: 400;
-  }
-
-  .about-disc {
-    font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin-top: 0.2em;
-  }
-
   .contact-links {
     grid-column: 1 / 17;
-  }
-
-  /* footer stacks/wraps on mobile (header name is hidden anyway) */
-  .site-footer {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5em 2em;
-  }
-
-  .site-footer span:nth-child(1),
-  .site-footer span:nth-child(2),
-  .site-footer span:nth-child(3),
-  .site-footer span:nth-child(4) {
-    grid-column: auto;
-    text-align: left;
   }
 
   .case-hero {
@@ -2150,7 +1888,7 @@ body[data-page="photo"] .case-nav {
   -webkit-appearance: none;                 /* Safari: tira o estilo de botão nativo (bug já visto neste site) */
   appearance: none;                         /* o mesmo, nos outros browsers */
 }
-.smooth-film__sound:hover { border-color: var(--accent); } /* contorno laranja ao passar o rato */
+.smooth-film__sound:hover { border-color: var(--accent); } /* contorno com o acento ao passar o rato */
 /* Só um dos dois textos aparece de cada vez — o JS troca `data-state` entre "off" e "on". */
 .smooth-film__sound[data-state="off"] .is-on,
 .smooth-film__sound[data-state="on"] .is-off { display: none; }

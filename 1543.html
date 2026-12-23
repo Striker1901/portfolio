@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <script src="assets/js/lang-flag.js?v=1795445271"></script>
+  <script src="assets/js/lang-flag.js?v=1798066445"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1543 — Francisco Martins</title>
   <meta name="description" content="1543 — special-edition olive oil packaging celebrating the historic encounter between Portugal and Japan.">
@@ -20,8 +20,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/css/style.css?v=1795445271">
-  <link rel="stylesheet" href="assets/css/nav.css?v=1795445271">
+  <link rel="stylesheet" href="assets/css/style.css?v=1798066445">
+  <link rel="stylesheet" href="assets/css/nav.css?v=1798066445">
 </head>
 <body data-page="n1543" data-split>
 
@@ -107,14 +107,60 @@
     <a class="next" href="photography.html"><span class="label" data-i18n="caseLabel.next">Next</span><span>Photography &rarr;</span></a>
   </nav>
 
-  <div class="grid case-footer">
-    <footer class="site-footer">
-      <span>&copy; 2026 Francisco Martins</span>
-      <span data-i18n="footer.location">Lisbon, Portugal</span>
-      <span data-i18n="footer.credit">Designed &amp; built by Francisco</span>
-      <span><a href="https://orbikun.com" target="_blank" rel="noopener">orbikun.com</a></span>
-    </footer>
-  </div>
+  <!-- ============ RODAPÉ "SKY SWAP" ============
+       Igual nas 10 páginas: uma mudança aqui repete-se nas outras. O céu é a cor de fundo e a paisagem
+       tem o céu transparente. Para usar a tua ilustração: exporta com o céu vazio e substitui
+       footer-land.webp (2400×675) e footer-land-mobile.webp (1000×514) em assets/images/. -->
+  <footer class="page-footer">
+    <div class="pf-inner">
+      <div class="pf-brand">
+        <p class="pf-name">Francisco Martins</p>
+        <p data-i18n="footer.role">Brand &amp; Web Designer</p> <!-- o texto EN/PT muda em lang.js -->
+        <a class="pf-contact" href="mailto:francisco1901martins@gmail.com" data-i18n="footer.contact">Contact me</a> <!-- abre o e-mail -->
+        <div class="pf-meta">
+          <span>&copy; 2026 Francisco Martins</span> <!-- muda o ano aqui -->
+          <span data-i18n="footer.location">Lisbon, Portugal</span>
+          <span data-i18n="footer.credit">Designed &amp; built by Francisco</span>
+        </div>
+      </div>
+      <nav class="pf-nav" aria-label="Footer">
+        <div>
+          <p class="pf-title" data-i18n="nav.works">Projects</p>
+          <!-- Os 7 projetos, na ordem da parede. `aria-current` marca a página onde estás. -->
+          <div class="pf-links">
+            <a href="padelgod.html">PadelGOD</a>
+            <a href="smooth.html">Smooth</a>
+            <a href="litet_snitt.html">Litet Snitt</a>
+            <a href="poliempreende.html">Poliempreende</a>
+            <a href="clube_de_xadrez_do_barreiro.html">Clube de Xadrez</a>
+            <a href="1543.html" aria-current="page">1543</a>
+            <a href="photography.html" data-i18n="works.photoTitle">Photography</a>
+          </div>
+        </div>
+        <div>
+          <p class="pf-title" data-i18n="footer.pages">Pages</p>
+          <div class="pf-links">
+            <a href="index.html#hero" data-i18n="nav.home">Home</a>
+            <a href="index.html#about" data-i18n="nav.about">About</a>
+          </div>
+        </div>
+        <div>
+          <p class="pf-title" data-i18n="footer.social">Social</p>
+          <!-- O main.js junta "Cookie settings" ao fim desta lista (`data-cookies`). -->
+          <div class="pf-links" data-cookies>
+            <a href="https://www.linkedin.com/in/francisco-martins-973597196/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://www.instagram.com/fran_ciscotbh" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://orbikun.com" target="_blank" rel="noopener">Orbikun</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <!-- `picture` — até 810px o browser usa o recorte apertado no cavaleiro. `alt` vazio: é decoração. -->
+    <picture class="pf-land">
+      <source media="(max-width: 810px)" srcset="assets/images/footer-land-mobile.webp" width="1000" height="514">
+      <img src="assets/images/footer-land.webp" alt="" width="2400" height="675" loading="lazy">
+    </picture>
+  </footer>
     </div>
   </div>
   <!-- Coluna de projectos (13-09-2026, comentário reescrito no mesmo dia depois de
@@ -196,9 +242,9 @@
 
 </main>
 
-<script src="assets/js/vendor/gsap.min.js?v=1795445271"></script>
-<script src="assets/js/nav.js?v=1795445271"></script>
-<script src="assets/js/lang.js?v=1795445271"></script>
-<script src="assets/js/main.js?v=1795445271"></script>
+<script src="assets/js/vendor/gsap.min.js?v=1798066445"></script>
+<script src="assets/js/nav.js?v=1798066445"></script>
+<script src="assets/js/lang.js?v=1798066445"></script>
+<script src="assets/js/main.js?v=1798066445"></script>
 </body>
 </html>

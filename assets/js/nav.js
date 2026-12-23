@@ -188,6 +188,7 @@
     document.addEventListener('click', (e) => {
       if (compactQuery.matches && header.dataset.open === 'true' && !header.contains(e.target)) setOpen(false);
     });
+    header.querySelectorAll('.nav__drawer a').forEach((link) => link.addEventListener('click', () => setOpen(false))); // escolher um link fecha o menu; sem isto ficava aberto por cima da secção
     compactQuery.addEventListener('change', (e) => { if (!e.matches) setOpen(false); });
     void drawerId; // documenta a ligação; o valor real vem do próprio atributo HTML (ver nav.html)
   }
@@ -223,5 +224,17 @@
     });
     updateIndicator();
     window.addEventListener('resize', updateIndicator);
+  }
+
+  /* HORA DE LISBOA — só existe na nav da home (`<time data-lisbon>`). */
+  const clock = header.querySelector('[data-lisbon]');
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat('pt-PT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Lisbon' }); // certa em qualquer país
+    const tick = () => {
+      const now = new Date(), text = fmt.format(now);
+      if (clock.textContent !== text) clock.textContent = text;
+      setTimeout(tick, 60050 - (now % 60000));                            // volta a acertar no minuto seguinte
+    };
+    tick();
   }
 })();

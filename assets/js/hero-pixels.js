@@ -1,6 +1,6 @@
 /* hero-pixels.js — Portfolio
    ════════════════════════════════════════════════════════════════════════════
-   WHAT  Uma grelha fina de pequenos quadrados brancos por trás do título do
+   WHAT  Uma grelha fina de pequenos quadrados na cor de acento por trás do título do
          hero — cada célula muda de intensidade sozinha, devagar e ao acaso,
          como uma textura viva em vez de um efeito a chamar a atenção sempre
          da mesma forma. Trazido do site da SOLITSU (assets/js/hero-pixels.js),
@@ -49,7 +49,7 @@
 
   let cols = 0, rows = 0;        // quantas células cabem na largura/altura actuais do hero
   let alpha = null;               // Float32Array — a opacidade actual de cada célula, uma entrada por célula
-  let pixelR = 242, pixelG = 242, pixelB = 242;  // branco lido de `--ink` no arranque — nunca um hex à parte no JS, uma só fonte de verdade
+  let pixelR = 100, pixelG = 255, pixelB = 0;  // verde lido de `--accent` no arranque — nunca um hex à parte no JS, uma só fonte de verdade
   let rafId = 0;                  // guarda o pedido de frame activo, para saber se o ciclo já está a correr
   let lastStep = 0;               // carimbo de tempo do último passo — controla o `nextDelay` abaixo
   let nextDelay = 0;               // quanto tempo falta até ao próximo passo — sorteado de novo depois de cada passo, nunca fixo
@@ -58,14 +58,14 @@
   /* WHAT  Lê `--ink` do CSS uma única vez, em vez de escrever a cor aqui.
      TERM  `getComputedStyle` — pergunta ao browser o valor final de uma
            variável CSS, já resolvido, tal como qualquer regra o usaria.
-     WHY   Se o branco do site mudar um dia em `style.css`, este ficheiro não
+     WHY   Se o acento do site mudar um dia em `style.css`, este ficheiro não
            precisa de ser tocado — lê o valor novo sozinho. */
   function readPixelColor() {
     const hex = getComputedStyle(document.documentElement)   // lê a variável no elemento raiz, onde `style.css` a define
-      .getPropertyValue('--ink').trim();                      // remove espaços — `getPropertyValue` às vezes devolve-os
-    const m = /^#?([0-9a-f]{6})$/i.exec(hex);                  // aceita "#f2f2f2" ou "f2f2f2"
+      .getPropertyValue('--accent').trim();                      // remove espaços — `getPropertyValue` às vezes devolve-os
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex);                  // aceita "#64ff00" ou "64ff00"
     if (!m) return;                                            // formato inesperado — fica com o valor de reserva já definido acima
-    const n = parseInt(m[1], 16);                              // "f2f2f2" → número inteiro
+    const n = parseInt(m[1], 16);                              // "64ff00" → número inteiro
     pixelR = (n >> 16) & 255;                                  // byte vermelho
     pixelG = (n >> 8) & 255;                                   // byte verde
     pixelB = n & 255;                                          // byte azul
@@ -124,7 +124,7 @@
     const x = gx * CELL;                              // canto esquerdo da célula, em px CSS
     const y = gy * CELL;                              // canto superior da célula
     ctx.clearRect(x, y, CELL, CELL);                  // apaga só esta célula — nunca a tela toda, é o que mantém o custo baixo
-    ctx.fillStyle = `rgba(${pixelR}, ${pixelG}, ${pixelB}, ${alpha[i]})`;  // branco à opacidade actual desta célula
+    ctx.fillStyle = `rgba(${pixelR}, ${pixelG}, ${pixelB}, ${alpha[i]})`;  // acento à opacidade actual desta célula
     ctx.fillRect(x, y, SQUARE, SQUARE);                // o quadrado aceso — mais pequeno que a célula, o resto fica vazio
   }
 

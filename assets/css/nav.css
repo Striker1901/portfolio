@@ -13,12 +13,12 @@
    Portfolio (fundo escuro desde 28-07-2026), para a pílula não ficar branca
    sobre preto. */
 :root {
-  --c-bg: #141414;        /* fundo da pílula depois de encolher — mesmo tom já usado em .term */
-  --c-bg-cream: #141414;  /* mesmo valor — só existe como nome separado no original por causa do tema creme de origem */
+  --c-bg: var(--panel);   /* fundo da pílula depois de encolher — muda em --panel, no style.css */
+  --c-bg-cream: var(--panel);  /* mesmo valor — só existe como nome separado no original por causa do tema creme de origem */
   --c-fg: var(--ink);     /* cor do texto dos links — reaproveita o token já existente do site */
   --c-border: var(--line);/* contorno da pílula — reaproveita o hairline já existente do site */
-  --c-accent: var(--accent); /* cor do CTA — o laranja já usado no resto do site */
-  --c-on-accent: #0d0d0d; /* texto do CTA — escuro, não branco: branco sobre este laranja falha o contraste (ver aviso mais abaixo, no bloco .nav__cta-inner) */
+  --c-accent: var(--accent); /* cor do CTA — o verde ácido do resto do site */
+  --c-on-accent: #0d0d0d; /* texto do CTA — escuro, não branco: branco sobre este verde falha o contraste (ver aviso mais abaixo, no bloco .nav__cta-inner) */
   --c-dark-bg: var(--ink);/* fundo do CTA ao passar o rato — inverte para claro */
   --fw-body: 400;          /* a PP Telegraf do site só tem os cortes 200/400/800 — 400 explícito em vez do fallback 500 que não existe nesta fonte */
 }
@@ -214,6 +214,56 @@ body[data-split] .site-header[data-scrolled="true"] {
   transition: transform var(--dur-micro, 150ms) var(--ease-out, cubic-bezier(.16,1,.3,1));
 }
 .nav__links a.is-active::after { transform: scaleX(1); }
+
+/* ── NAV DA HOME — misturada com a parede de projetos (23-12-2026) ──
+   Sem barra nem pílula: o texto pousa na página e o que passa por trás desfoca e escurece aos poucos.
+   TERM `backdrop-filter` + `mask-image` — o primeiro desfoca o que está por trás; o segundo apaga esse efeito
+   de cima para baixo. Duas camadas com forças diferentes fazem um desfoque progressivo, sem linha de corte.
+   Fica igual do topo ao fim da página. Só acima dos 820px; abaixo disso manda a barra do telemóvel. */
+.nav__id, .nav__place { display: none; }                                  /* no telemóvel não aparecem */
+.nav__side { display: flex; align-items: center; margin-left: auto; }     /* o lado direito, encostado à margem */
+@media (min-width: 821px) {
+  body[data-page="home"] .site-header,
+  body[data-page="home"] .site-header[data-scrolled="true"] {
+    max-width: calc(100vw - (var(--pad) * 2));                            /* largura toda, também depois de rolar: já não encolhe */
+    padding-inline: 0;                                                    /* alinha com a margem do site */
+    background: none; border-color: transparent;                          /* sem caixa */
+    pointer-events: none;                                                 /* o vazio entre os textos deixa arrastar a parede */
+  }
+  body[data-page="home"] .site-header a,
+  body[data-page="home"] .site-header button { pointer-events: auto; }    /* mas os links e botões continuam clicáveis */
+  body[data-page="home"] .site-header .nav.container { padding-inline: 0; padding-block: 10px; gap: 2rem; } /* altura da linha */
+  body[data-page="home"] .site-header::before,
+  body[data-page="home"] .site-header::after {
+    content: "";                                                          /* obrigatório para existirem */
+    position: absolute; z-index: -1;                                      /* por trás do texto */
+    top: calc(var(--sp-3, 12px) * -1 - 60px); left: calc(var(--pad) * -1 - 60px); /* começa 60px fora do ecrã: o desfoque deixa uma risca na sua própria borda, assim ela nunca se vê */
+    width: calc(100vw + 120px); height: 250px;                            /* até onde vai a mistura. Sobe para uma transição mais longa */
+    pointer-events: none;                                                 /* não bloqueia a parede */
+  }
+  body[data-page="home"] .site-header::before {                           /* camada forte, junto ao topo */
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    -webkit-mask-image: linear-gradient(#000 50%, transparent 85%); mask-image: linear-gradient(#000 50%, transparent 85%);
+  }
+  body[data-page="home"] .site-header::after {                            /* camada leve, que escurece e se dissolve */
+    background: linear-gradient(rgb(24 10 42 / 0.86) 24%, rgb(24 10 42 / 0.55) 58%, rgb(24 10 42 / 0)); /* o --bg a perder força. Baixa 0.86 para se ver mais a parede */
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    -webkit-mask-image: linear-gradient(#000 66%, transparent); mask-image: linear-gradient(#000 66%, transparent);
+  }
+  .nav__id { display: grid; flex: 1 1 0; justify-items: start; line-height: 1.2; } /* `flex: 1 1 0` igual ao .nav__side: deixa os links mesmo ao centro */
+  body[data-page="home"] .site-header .nav__id { pointer-events: none; }  /* a caixa do nome estica até aos links; assim só o texto é clicável... */
+  .nav__id > * { pointer-events: auto; }                                  /* ...e o resto deixa arrastar a parede */
+  .nav__id strong { font-size: 18px; font-weight: 800; }                  /* o nome, a peça mais forte da linha */
+  .nav__id span, .nav__place { font-size: var(--text-s); color: rgb(242 242 242 / 0.72); } /* informação secundária */
+  body[data-page="home"] .nav__drawer { margin-left: 0; }
+  body[data-page="home"] .nav__links .nav__home { display: none; }                                      /* o nome já faz de Home */
+  body[data-page="home"] .nav__side { flex: 1 1 0; justify-content: flex-end; gap: 1.4rem; margin-left: 0; }
+  body[data-page="home"] .lang-toggle { margin-left: 0; }                 /* anula o recuo de -24px da regra base */
+}
+@media (min-width: 1160px) {
+  .nav__place { display: block; white-space: nowrap; }                    /* Lisboa e a hora só quando há espaço */
+  .nav__place time { margin-left: 0.6em; color: var(--ink); font-variant-numeric: tabular-nums; } /* algarismos da mesma largura: a hora não treme */
+}
 
 /* ── CTA — moldura transparente por fora, bloco preenchido por dentro ── */
 .nav__cta { display: inline-flex; border-radius: var(--r-full, 999px); padding: 6px; transition: transform var(--dur-micro, 150ms) var(--ease-out, cubic-bezier(.16,1,.3,1)); flex-shrink: 0; white-space: nowrap; }

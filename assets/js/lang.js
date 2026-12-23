@@ -13,7 +13,8 @@
 const I18N = {
   en: {
     nav: {
-      works: 'Works',
+      home: 'Home',                                // 1.º link da nav da home (23-12-2026)
+      works: 'Projects',
       about: 'About',
       ctaWork: 'Work with me',
       ctaContact: 'Get in touch',
@@ -24,11 +25,6 @@ const I18N = {
       switchToPt: 'See in Portuguese',
       switchToEn: 'Switch to English',
     },
-    hero: {
-      title: 'PORTFOLIO',
-      contact: 'Contact me',
-      lookDown: 'Look down',
-    },
     works: {
       poliDisc: 'Rebranding — Identity',
       padelDisc: 'Identity — Orbikun',             // 01 PadelGOD (23-11-2026)
@@ -38,14 +34,21 @@ const I18N = {
       xadrezDisc: 'Rebranding — Identity',
       photoTitle: 'Photography',
       photoDisc: 'Portrait &amp; Film',
+      hint: 'Drag to explore',                     // dica no canto da parede de projetos
     },
     about: {
+      back: 'Designer', link: 'with an', front: 'engineer’s head', // a frase grande: atrás, ponte, à frente
       p1: "I started out in Computer Engineering, then switched to Graphic Design and Multimedia, which I completed at ESAD.CR. That shift never erased the systems thinking I carry from engineering, and I find it useful. It shows up in my designs, from visual identity and branding to packaging and typography, and it gives me another way to perceive things.",
       p2: "That technical background is a real asset today. Understanding technology from the inside gives me the confidence to navigate this new era where design and AI increasingly overlap. I use AI tools as execution assistants: they speed up the process, but they never replace creative direction.",
       p3: "I'm determined and focused on whatever I set out to do, and that same technical rigour is what I bring to every project.",
       p4: 'Outside work I split my time between piano, photography, drawing and 3D printing, more out of curiosity than as hobbies in the usual sense. I genuinely love learning new things, and that curiosity runs through everything I do, on and off the screen.',
     },
     footer: {
+      role: 'Brand &amp; Web Designer',             // por baixo do nome, no rodapé
+      contact: 'Contact me',
+      pages: 'Pages',                              // títulos das listas de links
+      social: 'Social',
+      cookies: 'Cookie settings',                  // botão que o main.js junta à lista Social
       location: 'Lisbon, Portugal',
       credit: 'Designed &amp; built by Francisco',
     },
@@ -133,7 +136,8 @@ const I18N = {
   },
   pt: {
     nav: {
-      works: 'Trabalhos',
+      home: 'Início',
+      works: 'Projetos',
       about: 'Sobre',
       ctaWork: 'Trabalha comigo',
       ctaContact: 'Fala comigo',
@@ -144,11 +148,6 @@ const I18N = {
       switchToPt: 'Mudar para português',
       switchToEn: 'Ver em inglês',
     },
-    hero: {
-      title: 'PORTFÓLIO',
-      contact: 'Contacta-me',
-      lookDown: 'Desce',
-    },
     works: {
       padelDisc: 'Identidade — Orbikun',
       smoothDisc: 'Design de Tipografia — Motion',
@@ -158,14 +157,21 @@ const I18N = {
       xadrezDisc: 'Rebranding — Identidade',
       photoTitle: 'Fotografia',
       photoDisc: 'Retrato &amp; Filme',
+      hint: 'Arrasta para explorar',
     },
     about: {
+      back: 'Designer', link: 'com', front: 'cabeça de engenheiro',
       p1: 'Comecei o percurso académico em Engenharia Informática, mas mudei para Design Gráfico e Multimédia, curso que terminei na ESAD.CR. Essa mudança nunca apagou a lógica de sistema que trago da engenharia, e considero-a útil — está presente nos meus designs, de identidade visual e branding a packaging e tipografia, e dá-me uma outra forma de perceber as coisas.',
       p2: 'Esse background técnico é hoje uma vantagem concreta. Perceber tecnologia por dentro dá-me confiança para navegar esta nova era em que design e IA se cruzam cada vez mais. Uso ferramentas de IA como assistentes de execução: aceleram o processo, mas nunca substituem a direção criativa.',
       p3: 'Sou determinado e focado no que me proponho a fazer, e é esse mesmo rigor técnico que levo para cada projeto.',
       p4: 'Fora do trabalho, divido o meu tempo entre piano, fotografia, desenho e impressão 3D, mais por curiosidade do que por hobby propriamente dito. Gosto genuinamente de aprender coisas novas, e essa curiosidade atravessa tudo o que faço, dentro e fora do ecrã.',
     },
     footer: {
+      role: 'Designer de Marca &amp; Web',
+      contact: 'Contacta-me',
+      pages: 'Páginas',
+      social: 'Redes',
+      cookies: 'Definições de cookies',
       location: 'Lisboa, Portugal',
       credit: 'Concebido e construído pelo Francisco',
     },

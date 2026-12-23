@@ -1,7 +1,7 @@
 // Francisco Martins — portfolio interactions
 // Smooth scroll (GSAP em ambas as formas: scrollTop tweened à mão nas páginas de
-// case study, ScrollSmoother na home/photography), scroll reveals, active work-list
-// tracking, scroll progress line.
+// case study, ScrollSmoother na home/photography), scroll reveals, scroll progress
+// line. A parede de projetos da home vive em works-wall.js.
 // All features guard on element existence so this file is shared by every page.
 
 /* WHAT  Uma só verdade sobre se a pessoa pediu menos movimento ao sistema operativo —
@@ -13,16 +13,6 @@
          nem o tween de scroll nem o ScrollSmoother podem arrancar para essas pessoas,
          tem de haver uma verdade só, cedo. */
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* Filme PadelGOD no índice da home (23-11-2026): quem pede menos movimento fica com a
-   imagem parada (o `poster`) em vez de um vídeo a repetir-se sozinho. `removeAttribute`
-   tira o autoplay; `pause()` garante que não arranca. Sai em silêncio se não houver vídeo. */
-if (reduced) {
-  document.querySelectorAll('.work-entry .work-img video').forEach((v) => { // todos os vídeos do índice
-    v.removeAttribute('autoplay'); // não arranca sozinho
-    v.pause();                     // fica no poster
-  });
-}
 
 /* WHAT  Se esta página tem `.case-scroll` (só a litet_snitt.html, 13-09-2026), é ela
          que faz scroll — não a página inteira — sempre que o ecrã for largo o
@@ -56,6 +46,7 @@ const isSplitActive = () => !!(caseScroll && !splitQuery.matches);
          fica nativo em ambos os tipos de página, o comportamento correcto para
          quem pediu menos movimento, não uma regressão. */
 let smoother = null;
+const SPEED = 1.2; // quanto a página anda por cada px de scroll. O destino dos links divide por este número — muda só aqui
 
 if (caseScroll && !reduced) {
   const inner = caseScroll.querySelector('.case-scroll__inner');
@@ -79,10 +70,26 @@ if (caseScroll && !reduced) {
   // — nunca liga o sistema de parallax por elemento (`data-speed`): fora do âmbito
   // desta troca, o pedido era só a sensação de suavidade, não parallax novo.
   gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
-  smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 0.6, speed: 1.2, effects: false });
+  smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 0.6, speed: SPEED, effects: false });
+
+  /* A paisagem do rodapé sobe do fundo enquanto se chega ao fim da página.
+     TERM `scrub` — a animação fica presa ao scroll: anda quando a página anda. */
+  gsap.from('.pf-land img', {
+    yPercent: 22, // quanto começa escondida, em % da altura da imagem. 0 desliga o efeito
+    ease: 'none', // ritmo constante; outro valor descola do scroll
+    scrollTrigger: { trigger: '.pf-land', start: 'top bottom', end: 'bottom bottom', scrub: true }, // do primeiro ao último píxel visível
+  });
+
+  /* SOBRE — as duas linhas entram de lados opostos e fecham-se à volta do retrato, presas ao scroll. */
+  if (document.querySelector('.about__me')) {
+    const lock = { trigger: '.about', start: 'top 90%', end: 'top 22%', scrub: true }; // começa a entrar em baixo e fecha quando chega ao topo
+    gsap.from('.about__back', { xPercent: -28, ease: 'power2.out', scrollTrigger: { ...lock } }); // de quão longe vem, em % da própria largura
+    gsap.from('.about__front', { xPercent: 36, ease: 'power2.out', scrollTrigger: { ...lock } });
+    gsap.from('.about__me', { yPercent: 14, ease: 'power2.out', scrollTrigger: { ...lock } });    // o retrato sobe entre as duas
+  }
 }
 
-/* WHAT  Clicar num link âncora (nav, hero, sidebar de trabalhos) desliza suavemente até
+/* WHAT  Clicar num link âncora (nav) desliza suavemente até
          à secção, com folga por cima para a nav fixa não tapar o título de chegada.
    TERM  `- 118` desloca o alvo 118px página abaixo do que seria a posição exacta — a
          nav (`.site-header`) mede sempre 102px do topo real do ecrã até ao seu fundo
@@ -95,6 +102,19 @@ if (caseScroll && !reduced) {
          inerte nelas mesmo sem guarda extra. Sem isto, o `href="#secao"` de cada link
          ainda funcionaria (é HTML nativo), mas saltaria instantâneo em vez de animado. */
 if (smoother) {
+  /* Leva a página até uma secção. `offset()` ignora o SPEED, e sem a divisão os links paravam
+     longe de mais (180px na parede). Também é usada pelo works-wall.js. */
+  window.scrollToSection = (target, animate) => {
+    const gap = target.closest('.wall.is-3d') ? 0 : 118; // a parede 3D enche o ecrã e chega sem folga; as outras secções livram a nav
+    const rate = smoother.smooth() ? SPEED : 1; // em telemóvel o GSAP desliga o scroll suave, e com ele o SPEED
+    const y = Math.max(0, smoother.offset(target, 'top top') - gap) / rate; // destino em px de scroll da janela
+    if (animate) smoother.scrollTo(y, true); // desliza até lá
+    else window.scrollTo(0, y); // o scroll do próprio browser: o salto do GSAP conta em px de conteúdo e parava antes
+  };
+  addEventListener('load', () => { // quem chega das páginas de projeto com `index.html#works` — o ScrollSmoother ignora o # sozinho
+    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); // a secção pedida no endereço
+    if (target) window.scrollToSection(target, false); // sem animação: a pessoa já pediu para estar ali
+  });
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (e) => {
       const id = link.getAttribute('href');
@@ -102,7 +122,7 @@ if (smoother) {
       const target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
-      smoother.scrollTo(smoother.offset(target, 'top top') - 118, true);
+      window.scrollToSection(target, true); // desliza até lá; `false` salta
     });
   });
 }
@@ -170,13 +190,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initCookieConsent();
 
-  const pfLinks = document.querySelector('.pf-links');
+  const pfLinks = document.querySelector('.pf-links[data-cookies]');
   if (pfLinks && !document.getElementById('footer-cookie-settings')) {
     const settingsBtn = document.createElement('button');
     settingsBtn.type = 'button';
     settingsBtn.id = 'footer-cookie-settings';
     settingsBtn.className = 'pf-cookie-settings';
-    settingsBtn.textContent = 'Cookie settings';
+    settingsBtn.dataset.i18n = 'footer.cookies'; // o lang.js traduz ao trocar de língua
+    settingsBtn.innerHTML = window.textFor ? textFor(getLang(), 'footer.cookies') : 'Cookie settings'; // texto de arranque, já na língua certa
     settingsBtn.addEventListener('click', () => {
       try { window.localStorage.removeItem(GA_CONSENT_KEY); } catch (e) {}
       showCookieBanner();
@@ -209,39 +230,6 @@ document.addEventListener('DOMContentLoaded', () => {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
-  /* ---------- Active work-list tracking (home) ---------- */
-  const workList = document.querySelector('.work-list');
-  const workEntries = document.querySelectorAll('.work-entry');
-
-  if (workList && workEntries.length && 'IntersectionObserver' in window) {
-    const links = workList.querySelectorAll('a[data-target]');
-
-    const setActive = (id) => {
-      links.forEach((a) => {
-        a.classList.toggle('is-active', a.dataset.target === id);
-      });
-    };
-
-    const entryIO = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) setActive(entry.target.id);
-      });
-    }, { rootMargin: '-40% 0px -40% 0px' });
-
-    workEntries.forEach((el) => entryIO.observe(el));
-
-    // Show the list only while the works section is on screen
-    const works = document.querySelector('.works');
-    if (works) {
-      const showIO = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          workList.classList.toggle('is-shown', entry.isIntersecting);
-        });
-      }, { rootMargin: '-20% 0px -20% 0px' });
-      showIO.observe(works);
-    }
-  }
-
   /* ── NAV ACTIVO AO FAZER SCROLL ──────────────────────────────
      WHAT  Enquanto se percorre a página, o link do menu que corresponde à secção visível
            ganha o mesmo sublinhado que já aparece ao passar o rato — para se saber sempre
@@ -249,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
            03-09-2026, sem alterações — a CSS do sublinhado (`.nav__links a::after` /
            `.is-active`) já vinha com a componente Nav Island, só faltava isto a ligar
            a classe.
-     TERM  `IntersectionObserver` — a mesma API já usada no scroll-reveal e no work-list
+     TERM  `IntersectionObserver` — a mesma API já usada no scroll-reveal
            acima, aqui a vigiar as secções da página em vez de elementos que aparecem
            uma vez. `rootMargin` negativo nos dois lados cria uma faixa fina a meio do
            ecrã; uma secção só conta como "actual" quando o seu conteúdo passa por essa
