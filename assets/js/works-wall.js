@@ -24,6 +24,12 @@
   const LEAN = 26;          // quanto a parede se desvia com o rato, em px. 0 desliga
   const CLICK = 6;          // px de movimento até contar como arrasto e não como clique
 
+  /* ── AJUSTES da entrada: as linhas rodam como uma slot machine enquanto o preloader sobe ── */
+  const SPIN = 5;           // quantos ecrãs cada linha corre até ao seu lugar. 0 desliga a entrada
+  const SPIN_WAIT = 350;    // ms depois de a cortina começar a subir
+  const SPIN_TIME = 1800;   // ms até a primeira linha parar
+  const SPIN_STEP = 260;    // cada linha a seguir pára estes ms mais tarde, de cima para baixo
+
   /* CÓPIAS — só os 7 originais recebem teclado e leitor de ecrã; as cópias ficam fora com `aria-hidden`. */
   const COLS = originals.length;                                        // uma coluna por projeto
   const tiles = [];                                                     // todos os ecrãs com a sua posição na parede
@@ -68,16 +74,28 @@
   /* DESENHAR — TERM `translate3d`/`rotate`: põem o ecrã na esfera e viram-no para quem olha. */
   const wrap = (v, span) => ((v % span) + span * 1.5) % span - span / 2; // mantém a posição entre -metade e +metade
   let x = 0, y = 0, leanX = 0, leanY = 0;                               // posição da parede e desvio do rato
+  /* SLOT — o que falta a cada linha para chegar ao seu lugar. Soma-se ao movimento normal, por isso quando
+     chega a zero a parede já está a mover-se como sempre, sem salto. */
+  let spin = 0;                                                         // hora a que a entrada começou; 0 = não há entrada
+  addEventListener('preloader:open', () => { if (SPIN) spin = performance.now() + SPIN_WAIT; }, { once: true }); // sem preloader, a parede abre já parada
+  function spinOf(row, now) {
+    const order = (row + 1) % ROWS;                                     // a linha 4 aparece por cima da 1: conta de cima para baixo
+    const t = Math.min(1, Math.max(0, (now - spin) / (SPIN_TIME + order * SPIN_STEP))); // 0 no arranque, 1 quando encaixa
+    return (order % 2 ? 1 : -1) * SPIN * stepX * (1 - t) ** 3;          // linhas alternadas em sentidos opostos, a travar com calma
+  }
   function draw() {
+    const now = performance.now();
+    if (spin && now - spin > SPIN_TIME + ROWS * SPIN_STEP) spin = 0;     // todas encaixadas: acabou a entrada
+    const off = Array.from({ length: ROWS }, (_, row) => (spin ? spinOf(row, now) : 0)); // o desvio de cada linha neste instante
     for (const t of tiles) {
-      const px = wrap((t.col - 3) * stepX + x + leanX, spanX);          // distância ao centro, na horizontal
+      const px = wrap((t.col - 3) * stepX + x + leanX + off[t.row], spanX);          // distância ao centro, na horizontal
       const py = wrap((t.row - 1) * stepY + y + leanY, spanY);        // e na vertical
       const a = px / radius, b = py / radius;                           // a mesma distância, em ângulo
       const z = radius * (1 - Math.cos(a) * Math.cos(b));               // quanto mais longe do centro, mais perto de quem olha
       t.el.style.transform =
         `translate(-50%, -50%) translate3d(${radius * Math.sin(a)}px, ${radius * Math.sin(b)}px, ${z}px) rotateY(${-a}rad) rotateX(${b}rad)`;
       if (t.video) {
-        const on = visible && Math.abs(px) < viewW * 0.6 && Math.abs(py) < viewH * 0.65; // está à vista?
+        const on = visible && !spin && Math.abs(px) < viewW * 0.6 && Math.abs(py) < viewH * 0.65; // está à vista?
         if (on !== t.on) { t.on = on; on ? t.video.play().catch(() => {}) : t.video.pause(); } // toca ou pára só quando muda
       }
     }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <script src="assets/js/lang-flag.js?v=1798066445"></script>
+  <script src="assets/js/lang-flag.js?v=1798124948"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Photography — Francisco Martins</title>
   <meta name="description" content="Photography by Francisco Martins — portrait series.">
@@ -20,30 +20,38 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/css/style.css?v=1798066445">
-  <link rel="stylesheet" href="assets/css/nav.css?v=1798066445">
+  <link rel="stylesheet" href="assets/css/style.css?v=1798124948">
+  <link rel="stylesheet" href="assets/css/nav.css?v=1798124948">
 </head>
 <body data-page="photo">
 
 <!-- Nav Island -->
 <header class="site-header" data-open="false" data-scrolled="false">
   <nav class="nav container">
-    <a class="nav__logo" href="index.html" aria-label="Francisco Martins — home">Francisco Martins</a>
-
+    <!-- A mesma nav da home; os links voltam ao index.html. Muda-a em index.html e copia para aqui. Estilo em nav.css, "NAV". -->
+    <a class="nav__id" href="index.html">
+      <strong>Francisco Martins</strong>
+      <span data-i18n="footer.role">Brand &amp; Web Designer</span> <!-- o texto EN/PT muda em lang.js -->
+    </a>
     <div class="nav__drawer" id="nav-links">
       <ul class="nav__links">
-        <li><a href="index.html#photography" data-i18n="nav.backIndex">&larr; Index</a></li>
+        <li class="nav__home"><a href="index.html" data-i18n="nav.home">Home</a></li> <!-- só no menu do telemóvel; no computador o nome já volta ao topo -->
+        <li><a href="index.html#works" data-i18n="nav.works">Projects</a></li>
+        <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
+        <li><a href="https://www.instagram.com/fran_ciscotbh" target="_blank" rel="noopener">Instagram</a></li> <!-- abre noutra aba; `rel` impede essa aba de controlar esta -->
       </ul>
     </div>
 
-    <a class="nav__cta" href="mailto:francisco1901martins@gmail.com"><span class="nav__cta-inner" data-i18n="nav.ctaContact">Get in touch</span></a>
-
+    <div class="nav__side">
+    <p class="nav__place"><span data-i18n="footer.location">Lisbon, Portugal</span> <time data-lisbon></time></p> <!-- a hora vem do nav.js -->
     <div class="lang-toggle" role="group" aria-label="Site language / Idioma do site">
       <div class="lang-toggle__track">
         <span class="lang-toggle__indicator" aria-hidden="true"></span>
         <button type="button" class="lang-toggle__option" data-lang-option="en" aria-pressed="true">EN</button>
         <button type="button" class="lang-toggle__option" data-lang-option="pt" aria-pressed="false">PT</button>
       </div>
+    </div>
+    <a class="nav__cta" href="mailto:francisco1901martins@gmail.com"><span class="nav__cta-inner" data-i18n="nav.ctaContact">Get in touch</span></a>
     </div>
 
     <button class="nav__toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu">
@@ -115,12 +123,20 @@
   <footer class="page-footer">
     <div class="pf-inner">
       <div class="pf-brand">
-        <p class="pf-name">Francisco Martins</p>
-        <p data-i18n="footer.role">Brand &amp; Web Designer</p> <!-- o texto EN/PT muda em lang.js -->
-        <a class="pf-contact" href="mailto:francisco1901martins@gmail.com" data-i18n="footer.contact">Contact me</a> <!-- abre o e-mail -->
+        <!-- CARTÃO DE MISSÃO (24-12-2026) — quem és e como te falar.
+             Igual em todas as páginas: muda aqui e copia. Estilo em style.css, "CARTÃO DE MISSÃO". -->
+        <div class="quest">
+          <p class="quest__name">Francisco Martins</p>
+          <p data-i18n="footer.role">Brand &amp; Web Designer</p> <!-- o texto EN/PT muda em lang.js -->
+          <ul class="quest__list">
+            <li><span>Email</span> <a href="mailto:francisco1901martins@gmail.com">francisco1901martins@gmail.com</a></li>
+            <li><span>Instagram</span> <a href="https://www.instagram.com/fran_ciscotbh" target="_blank" rel="noopener">@fran_ciscotbh</a></li>
+            <li><span data-i18n="footer.location">Lisbon, Portugal</span> <time data-lisbon></time></li> <!-- a hora vem do nav.js -->
+          </ul>
+          <a class="pf-contact" href="mailto:francisco1901martins@gmail.com"><span class="ff" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="pf-contact__label" data-i18n="footer.contact">Contact me</span></a> <!-- abre o e-mail -->
+        </div>
         <div class="pf-meta">
           <span>&copy; 2026 Francisco Martins</span> <!-- muda o ano aqui -->
-          <span data-i18n="footer.location">Lisbon, Portugal</span>
           <span data-i18n="footer.credit">Designed &amp; built by Francisco</span>
         </div>
       </div>
@@ -166,11 +182,11 @@
 </main>
 </div><!-- /#smooth-wrapper -->
 
-<script src="assets/js/vendor/gsap.min.js?v=1798066445"></script>
-<script src="assets/js/vendor/ScrollTrigger.min.js?v=1798066445"></script>
-<script src="assets/js/vendor/ScrollSmoother.min.js?v=1798066445"></script>
-<script src="assets/js/nav.js?v=1798066445"></script>
-<script src="assets/js/lang.js?v=1798066445"></script>
-<script src="assets/js/main.js?v=1798066445"></script>
+<script src="assets/js/vendor/gsap.min.js?v=1798124948"></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js?v=1798124948"></script>
+<script src="assets/js/vendor/ScrollSmoother.min.js?v=1798124948"></script>
+<script src="assets/js/nav.js?v=1798124948"></script>
+<script src="assets/js/lang.js?v=1798124948"></script>
+<script src="assets/js/main.js?v=1798124948"></script>
 </body>
 </html>

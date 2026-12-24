@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <script src="assets/js/lang-flag.js?v=1798066445"></script>
+  <script src="assets/js/lang-flag.js?v=1798124948"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Francisco Martins — Brand &amp; Web Designer</title>
   <meta name="description" content="Brand and website for early-stage products — designed and built by the same person. Visual identity, typography and web. Francisco Martins, Lisbon, Portugal.">
@@ -20,12 +20,12 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/css/style.css?v=1798066445">
-  <link rel="stylesheet" href="assets/css/nav.css?v=1798066445">
+  <link rel="stylesheet" href="assets/css/style.css?v=1798124948">
+  <link rel="stylesheet" href="assets/css/nav.css?v=1798124948">
 </head>
 <body data-page="home">
 <!-- PRELOADER — tem de ser o primeiro ficheiro do <body>: tapa a página antes de ela se ver. Para o tirar, apaga esta linha. -->
-<script src="assets/js/preloader.js?v=1798066445"></script>
+<script src="assets/js/preloader.js?v=1798124948"></script>
 
 <!-- Nav Island -->
 <header class="site-header" data-open="false" data-scrolled="false">
@@ -156,13 +156,15 @@
   <section class="about" id="about">
     <!-- SOBRE (23-12-2026) — uma frase em três camadas: "Designer" atrás, o retrato no meio, "engineer's head" à frente.
          Os textos vivem nos espaços entre as duas linhas. Tudo muda em lang.js (`about.*`); posições em style.css.
-         O retrato é o about-portrait.jpg impresso nas tintas do site; o original continua na pasta. -->
+         O retrato de braços cruzados (24-12-2026) foi gerado a partir de uma foto dele e impresso nas tintas do site. -->
     <h2 class="about__title">
       <span class="about__back" data-i18n="about.back">Designer</span>
       <span class="about__link" data-i18n="about.link">with an</span>
       <span class="about__front" data-i18n="about.front">engineer’s head</span>
     </h2>
-    <img class="about__me" src="assets/images/about-portrait-ink.webp" alt="Francisco Martins" width="1400" height="1595" loading="lazy">
+    <img class="about__me" src="assets/images/about-bracos-ink.webp?v=2" alt="Francisco Martins, arms crossed" width="1800" height="2377" loading="lazy">
+    <!-- `about__cards` só ganha caixa no telemóvel, onde os 4 parágrafos passam a cartões que se arrastam para o lado. -->
+    <div class="about__cards">
     <div class="about__text about__text--left">
       <p data-i18n="about.p1">I started out in Computer Engineering, then switched to Graphic Design and Multimedia, which I completed at ESAD.CR. That shift never erased the systems thinking I carry from engineering, and I find it useful. It shows up in my designs, from visual identity and branding to packaging and typography, and it gives me another way to perceive things.</p>
       <p data-i18n="about.p2">That technical background is a real asset today. Understanding technology from the inside gives me the confidence to navigate this new era where design and AI increasingly overlap. I use AI tools as execution assistants: they speed up the process, but they never replace creative direction.</p>
@@ -170,6 +172,7 @@
     <div class="about__text about__text--right">
       <p data-i18n="about.p3">I'm determined and focused on whatever I set out to do, and that same technical rigour is what I bring to every project.</p>
       <p data-i18n="about.p4">Outside work I split my time between piano, photography, drawing and 3D printing, more out of curiosity than as hobbies in the usual sense. I genuinely love learning new things, and that curiosity runs through everything I do, on and off the screen.</p>
+    </div>
     </div>
   </section>
 
@@ -180,12 +183,20 @@
   <footer class="page-footer">
     <div class="pf-inner">
       <div class="pf-brand">
-        <p class="pf-name">Francisco Martins</p>
-        <p data-i18n="footer.role">Brand &amp; Web Designer</p> <!-- o texto EN/PT muda em lang.js -->
-        <a class="pf-contact" href="mailto:francisco1901martins@gmail.com" data-i18n="footer.contact">Contact me</a> <!-- abre o e-mail -->
+        <!-- CARTÃO DE MISSÃO (24-12-2026) — quem és e como te falar.
+             Igual em todas as páginas: muda aqui e copia. Estilo em style.css, "CARTÃO DE MISSÃO". -->
+        <div class="quest">
+          <p class="quest__name">Francisco Martins</p>
+          <p data-i18n="footer.role">Brand &amp; Web Designer</p> <!-- o texto EN/PT muda em lang.js -->
+          <ul class="quest__list">
+            <li><span>Email</span> <a href="mailto:francisco1901martins@gmail.com">francisco1901martins@gmail.com</a></li>
+            <li><span>Instagram</span> <a href="https://www.instagram.com/fran_ciscotbh" target="_blank" rel="noopener">@fran_ciscotbh</a></li>
+            <li><span data-i18n="footer.location">Lisbon, Portugal</span> <time data-lisbon></time></li> <!-- a hora vem do nav.js -->
+          </ul>
+          <a class="pf-contact" href="mailto:francisco1901martins@gmail.com"><span class="ff" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="pf-contact__label" data-i18n="footer.contact">Contact me</span></a> <!-- abre o e-mail -->
+        </div>
         <div class="pf-meta">
           <span>&copy; 2026 Francisco Martins</span> <!-- muda o ano aqui -->
-          <span data-i18n="footer.location">Lisbon, Portugal</span>
           <span data-i18n="footer.credit">Designed &amp; built by Francisco</span>
         </div>
       </div>
@@ -231,12 +242,12 @@
 </main>
 </div><!-- /#smooth-wrapper -->
 
-<script src="assets/js/vendor/gsap.min.js?v=1798066445"></script>
-<script src="assets/js/vendor/ScrollTrigger.min.js?v=1798066445"></script>
-<script src="assets/js/vendor/ScrollSmoother.min.js?v=1798066445"></script>
-<script src="assets/js/nav.js?v=1798066445"></script>
-<script src="assets/js/lang.js?v=1798066445"></script>
-<script src="assets/js/works-wall.js?v=1798066445"></script>
-<script src="assets/js/main.js?v=1798066445"></script>
+<script src="assets/js/vendor/gsap.min.js?v=1798124948"></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js?v=1798124948"></script>
+<script src="assets/js/vendor/ScrollSmoother.min.js?v=1798124948"></script>
+<script src="assets/js/nav.js?v=1798124948"></script>
+<script src="assets/js/lang.js?v=1798124948"></script>
+<script src="assets/js/works-wall.js?v=1798124948"></script>
+<script src="assets/js/main.js?v=1798124948"></script>
 </body>
 </html>

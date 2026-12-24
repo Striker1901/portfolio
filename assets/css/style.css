@@ -65,7 +65,7 @@
    Tamanho e curva da parede ... AJUSTES em assets/js/works-wall.js
    ── NÃO MEXER SEM LER: --rail-top, --nav-h-mobile (medidos a partir da nav) */
 :root {
-  --bg: #180a2a;     /* fundo do site inteiro — roxo quase preto, tirado do esboço (23-12-2026). Mais claro = menos contraste */
+  --bg: #000;        /* fundo do site inteiro — preto desde 24-12-2026. Antes: #180a2a, roxo quase preto. Os cartões ficam no roxo de --panel */
   --ink: #f2f2f2;    /* cor do texto. Mantém-na clara, o fundo é escuro */
   --accent: #64ff00; /* verde ácido do esboço: letras, links e botões. Troca aqui e muda em todo o site */
   --hot: #ff2bd6;    /* magenta, só para hover e glitch. Se aparecer em mais sítios, perde o efeito */
@@ -92,10 +92,6 @@
   --ease: cubic-bezier(0.41, 0.67, 0, 1);
 }
 
-/* PÁGINAS DE PROJETO — fundo preto, para as imagens e quadros pretos não aparecerem recortados sobre o roxo (23-12-2026).
-   Muda só o --bg: textos, nav, rodapé e cartões vão todos buscá-lo. A home continua roxa. */
-body[data-split],
-body[data-page="photo"] { --bg: #000; }
 
 /* ---------- Reset / base ---------- */
 *,
@@ -175,55 +171,22 @@ ul {
   font-size: var(--text-s);
 }
 
-/* ---------- PRELOADER — a lua-circuito (23-12-2026) ----------
-   O desenho e os tempos vivem em assets/js/preloader.js (bloco AJUSTES). Aqui só estão cores e tamanhos. */
-.moon-load {
+/* ---------- PRELOADER — contagem até 100 (24-12-2026) ----------
+   Os tempos e as molas vivem em assets/js/preloader.js (bloco AJUSTES). Aqui só estão cores e tamanhos. */
+.load {
   position: fixed; inset: 0;                  /* cobre o ecrã todo */
   z-index: 1000;                              /* por cima da nav e do aviso de cookies */
-  background: var(--bg);                      /* a mesma cor da página, para a abertura não ter emenda */
-  cursor: pointer;                            /* um clique salta a animação */
+  overflow: hidden;                           /* esconde o número antes de ele subir de baixo */
+  background: var(--bg);                      /* a mesma cor da página */
+  cursor: pointer;                            /* um clique salta a contagem */
 }
-.moon-load.is-open { background: none; pointer-events: none; } /* a página aparece entre as metades e já aceita cliques */
-.moon-load__half {
-  position: absolute; inset: 0;               /* cada metade tem o ecrã inteiro e mostra só a sua parte */
-  display: grid; place-items: center;         /* lua ao centro */
-  background: var(--bg);                      /* a "porta" */
+.load.is-open { pointer-events: none; }       /* ao subir, a página já aceita cliques */
+.load__count {
+  position: absolute; right: var(--pad); bottom: var(--pad); /* canto de baixo, à direita */
+  color: #f3ebdc;                             /* o creme de "Designer" */
+  font-size: clamp(44px, 5vw, 96px); font-weight: 800; line-height: 0.8; letter-spacing: -0.035em; /* sobe 5vw para o aumentar */
+  font-variant-numeric: tabular-nums;         /* algarismos da mesma largura: o número não treme */
 }
-.moon-load__half.is-top { clip-path: inset(0 0 50% 0); }    /* mostra só a parte de cima */
-.moon-load__half.is-bottom { clip-path: inset(50% 0 0 0); } /* mostra só a parte de baixo */
-.moon {
-  width: min(66vmin, 520px);                  /* tamanho da lua. Sobe 66vmin para a aproximar */
-  overflow: visible;                          /* deixa o brilho sair do desenho */
-}
-.moon__plate {
-  fill: #2a1648;                              /* peça desligada */
-  fill-rule: evenodd;                         /* fura o meio e os encaixes; sem isto não se veem os buracos */
-  transition: fill 0.22s 0.05s;               /* acende logo a seguir à corrente entrar */
-}
-.moon__maze, .moon__wire {
-  fill: none;                                 /* só linha */
-  stroke: #5b3a8a;                            /* roxo do traço, igual ao da lua desenhada */
-  stroke-width: 2;                            /* grossura do labirinto */
-  stroke-linecap: round; stroke-linejoin: round; /* pontas macias, como tinta */
-}
-.moon__wire { stroke-width: 3; }              /* os 4 circuitos principais, um pouco mais fortes */
-.moon__dots { fill: #5b3a8a; }                /* as bolinhas nos becos */
-.moon__teeth { fill: var(--accent); opacity: 0; } /* as fichas, escondidas até encaixarem */
-.moon__eye { fill: var(--bg); }               /* o centro, escuro até a lua ficar resolvida */
-.is-locked > .moon__plate { fill: #f3ebdc; }  /* anel aceso: o creme da lua do rodapé */
-.is-locked > .moon__eye { fill: var(--accent); transition: fill 0.15s 0.38s; } /* o centro acende quando a corrente lá chega */
-.is-locked > .moon__teeth { animation: tooth 0.55s ease-out; }  /* as fichas piscam quando entram no encaixe */
-@keyframes tooth { 0% { opacity: 1; fill: var(--hot); } 45% { opacity: 1; fill: var(--accent); } 100% { opacity: 0; } } /* magenta no choque, verde, e some */
-.moon__live {
-  fill: none; stroke: var(--accent); stroke-width: 5; /* a corrente verde, por cima dos circuitos */
-  stroke-linejoin: round;                     /* cantos macios */
-}
-.moon__live path {
-  stroke-dasharray: 1; stroke-dashoffset: 1;  /* linha recolhida: sem corrente */
-  transition: stroke-dashoffset 0.5s cubic-bezier(0.3, 0, 0.3, 1); /* tempo a atravessar a peça, da ficha até ao encaixe seguinte */
-}
-.is-locked > .moon__live path { stroke-dashoffset: 0; } /* ligada */
-.moon-load.is-open .moon__teeth { animation: none; }    /* na abertura as fichas já não piscam */
 
 /* ---------- Scroll progress line ---------- */
 .progress-line {
@@ -303,15 +266,60 @@ ul {
   padding-inline: var(--pad);                 /* mesma margem lateral do site */
   margin-bottom: 2.5rem;                      /* distância à paisagem */
 }
-.pf-name { color: var(--ink); font-size: 1.6rem; font-weight: 800; line-height: 1.1; } /* o nome, em destaque */
-.pf-contact {
-  display: inline-block;                      /* aceita margem por cima */
-  margin-top: 1.4rem;                         /* distância ao texto */
-  color: var(--accent);                       /* verde, para se ler como ação */
-  text-decoration: underline;                 /* mostra que é link sem depender da cor */
-  text-underline-offset: 0.3em;               /* afasta o sublinhado do texto */
+/* CARTÃO DE MISSÃO — a chapa roxa e o canto dos cartões do About, com o contorno verde dos projetos. */
+.quest {
+  width: 100%; max-width: 420px;              /* enche a coluna até este limite */
+  padding: 1.6rem;                            /* ar por dentro */
+  border: 1.5px solid var(--accent); border-radius: 14px;
+  background: var(--panel);
 }
-.pf-contact:hover { color: var(--hot); }      /* magenta ao passar o rato */
+.quest__name { color: var(--ink); font-size: clamp(1.6rem, 2.6cqw, 1.9rem); font-weight: 800; line-height: 1.1; }
+.quest__list { display: grid; gap: 0.7rem; margin: 1.6rem 0; padding: 0; list-style: none; font-size: var(--text-m); }
+.quest__list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; } /* nome à esquerda, valor à direita; se não couber, desce */
+.quest__list a, .quest__list time { color: var(--ink); font-variant-numeric: tabular-nums; }
+.quest__list a:hover { color: var(--accent); }
+/* BOTÃO AVANÇO RÁPIDO (24-12-2026) — barra escura com o texto e uma peça verde à esquerda. Ao passar o rato
+   (ou com o dedo, ou quando aparece no telemóvel) a peça desliza até encher a barra e as setas correm para a direita.
+   TERM `cqw` — 1% da largura da barra: a peça mede sempre uma casa exata, por isso nenhuma seta sai cortada. */
+.pf-contact {
+  container-type: inline-size;                /* liga a medição do `cqw` */
+  position: relative; display: grid; align-items: center;
+  height: 58px;                               /* altura do botão */
+  border-radius: 14px; background: var(--deep); /* barra escura, com o canto dos cartões */
+  -webkit-tap-highlight-color: transparent;   /* sem o clarão cinzento do telemóvel */
+}
+.pf-contact, .page-footer .pf-contact:hover { color: var(--ink); }
+.pf-contact__label {
+  padding-left: calc((100cqw - 8px) / var(--n, 7)); /* centra o texto no espaço que sobra ao lado da peça */
+  font-size: 18px; font-weight: 800; line-height: 1; text-align: center; white-space: nowrap;
+  translate: 0 1.5px;                         /* a letra assenta alta nesta fonte: desce até ao centro */
+  transition: opacity 0.25s 0.15s;            /* volta depois de a peça recuar */
+}
+.ff {
+  --step: calc((100cqw - 8px) / var(--n, 7)); /* largura de uma casa: 7 setas enchem a barra */
+  position: absolute; z-index: 1; inset: 4px auto 4px 4px; width: var(--step); /* em repouso, a peça tem uma casa */
+  display: flex; overflow: hidden;            /* as outras setas esperam escondidas à direita */
+  border-radius: 10px; background: var(--accent);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); /* arranca depressa e assenta */
+}
+.ff i {
+  flex: 0 0 var(--step); background: var(--bg); /* a cor dos pontos */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9.3 11.6'%3E%3Ccircle cx='1.2' cy='1.2' r='1'/%3E%3Ccircle cx='3.5' cy='1.2' r='1'/%3E%3Ccircle cx='3.5' cy='3.5' r='1'/%3E%3Ccircle cx='5.8' cy='3.5' r='1'/%3E%3Ccircle cx='5.8' cy='5.8' r='1'/%3E%3Ccircle cx='8.1' cy='5.8' r='1'/%3E%3Ccircle cx='3.5' cy='8.1' r='1'/%3E%3Ccircle cx='5.8' cy='8.1' r='1'/%3E%3Ccircle cx='1.2' cy='10.4' r='1'/%3E%3Ccircle cx='3.5' cy='10.4' r='1'/%3E%3C/svg%3E") center / auto 22px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9.3 11.6'%3E%3Ccircle cx='1.2' cy='1.2' r='1'/%3E%3Ccircle cx='3.5' cy='1.2' r='1'/%3E%3Ccircle cx='3.5' cy='3.5' r='1'/%3E%3Ccircle cx='5.8' cy='3.5' r='1'/%3E%3Ccircle cx='5.8' cy='5.8' r='1'/%3E%3Ccircle cx='8.1' cy='5.8' r='1'/%3E%3Ccircle cx='3.5' cy='8.1' r='1'/%3E%3Ccircle cx='5.8' cy='8.1' r='1'/%3E%3Ccircle cx='1.2' cy='10.4' r='1'/%3E%3Ccircle cx='3.5' cy='10.4' r='1'/%3E%3C/svg%3E") center / auto 22px no-repeat; /* a seta de pontos, recortada na cor de cima */
+}
+.ff i:nth-child(2) { --i: 1; } .ff i:nth-child(3) { --i: 2; } .ff i:nth-child(4) { --i: 3; }
+.ff i:nth-child(5) { --i: 4; } .ff i:nth-child(6) { --i: 5; } .ff i:nth-child(7) { --i: 6; }
+@container (max-width: 335px) { .ff, .pf-contact__label { --n: 6; } } /* barras estreitas levam menos setas */
+@container (max-width: 270px) { .ff, .pf-contact__label { --n: 5; } }
+.pf-contact:is(:focus-visible, :active, .is-on) .ff { width: calc(100cqw - 8px); }
+.pf-contact:is(:focus-visible, :active, .is-on) .pf-contact__label { opacity: 0; transition: opacity 0.15s; }
+.pf-contact:is(:focus-visible, :active, .is-on) .ff i { animation: ff-wave 0.91s linear infinite; animation-delay: calc(var(--i, 0) * 0.13s - 0.91s); } /* cada seta acende 0.13s depois da anterior */
+@media (hover: hover) {                       /* só com rato: no telemóvel o hover ficava preso depois do toque */
+  .pf-contact:hover .ff { width: calc(100cqw - 8px); }
+  .pf-contact:hover .pf-contact__label { opacity: 0; transition: opacity 0.15s; }
+  .pf-contact:hover .ff i { animation: ff-wave 0.91s linear infinite; animation-delay: calc(var(--i, 0) * 0.13s - 0.91s); }
+}
+@keyframes ff-wave { 0% { opacity: 1; } 70% { opacity: 0.18; } 86% { opacity: 0.18; } 100% { opacity: 1; } } /* acende de repente e apaga aos poucos */
+@media (prefers-reduced-motion: reduce) { .ff { transition: none; } .ff i { animation: none !important; } }
 .pf-nav {
   display: grid;                              /* as três listas de links */
   grid-template-columns: repeat(2, 1fr);      /* duas colunas em ecrãs estreitos */
@@ -331,9 +339,11 @@ ul {
 
 /* A partir de 760px de rodapé: marca à esquerda, três listas à direita. */
 @container (min-width: 760px) {
-  .pf-inner { grid-template-columns: 1fr 1.4fr; }     /* sobe 1.4 para dar mais largura às listas */
-  .pf-meta { margin-top: auto; }                      /* desce até à base do bloco, alinhado com o último projeto da lista */
-  .pf-nav { grid-template-columns: repeat(3, auto); justify-content: space-between; } /* três listas lado a lado */
+  .pf-inner { grid-template-columns: 1fr 1.4fr; grid-template-rows: 1fr auto; row-gap: 1.5rem; } /* sobe 1.4 para dar mais largura às listas */
+  .pf-brand { display: contents; }                    /* o cartão e os créditos passam a lugares próprios da grelha */
+  .quest { grid-row: 1 / 3; }                         /* o cartão ocupa a coluna esquerda toda */
+  .pf-meta { grid-area: 2 / 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 2rem; margin: 0; } /* por baixo das listas, à altura da base do cartão */
+  .pf-nav { grid-area: 1 / 2; align-content: start; grid-template-columns: repeat(3, auto); justify-content: space-between; } /* três listas lado a lado */
   .pf-nav > :first-child { grid-row: auto; }          /* aqui já não precisa de duas linhas */
 }
 
@@ -692,7 +702,7 @@ body[data-split] .case-scroll .grid {
   overflow: hidden;                           /* corta o que sair do quadrado */
   margin-bottom: 0.7rem;                      /* distância até ao nome */
   outline: 1px solid var(--line);             /* aresta ténue, para as imagens pretas não se perderem no fundo */
-  transition: outline-color 0.2s, box-shadow 0.2s; /* rapidez do hover */
+  transition: outline-color 0.2s, outline-width 0.2s; /* rapidez do hover */
 }
 .tile__screen img, .tile__screen video {
   position: absolute; inset: 0;               /* imagem e vídeo sobrepostos no mesmo sítio */
@@ -703,8 +713,7 @@ body[data-split] .case-scroll .grid {
 .tile__name { font-weight: 800; line-height: 1.25; } /* nome em destaque */
 .tile:hover, .tile:focus-visible { color: var(--accent); } /* o nome acende */
 .tile:hover .tile__screen, .tile:focus-visible .tile__screen {
-  outline-color: var(--accent);               /* a aresta acende */
-  box-shadow: 10px 10px 0 var(--hot);         /* a mesma sombra magenta das letras. Desvio direita/baixo */
+  outline: 3px solid var(--accent);           /* a aresta acende e engrossa. Sobe 3px para mais presença */
 }
 
 /* Modo 3D. TERM `perspective` — a distância do olho ao plano: valores baixos exageram o 3D.
@@ -743,7 +752,9 @@ body[data-split] .case-scroll .grid {
   display: block;                             /* mostra a dica */
   position: absolute; left: 50%; bottom: 1.6rem; z-index: 1; /* ao centro, em baixo, por cima do esbatido */
   transform: translateX(-50%);                /* centra pelo meio da caixa e não pela borda */
-  padding: 0.7em 1.2em;                       /* ar à volta do texto */
+  padding: 0.9em 1.6em;                       /* ar à volta do texto */
+  border-radius: 999px;                       /* pílula, como o botão de contacto da nav */
+  white-space: nowrap;                        /* sempre uma linha */
   background: var(--accent); color: var(--bg); /* etiqueta verde com texto escuro */
   pointer-events: none;                       /* deixa arrastar através dela */
   transition: opacity 0.4s;                   /* rapidez com que desaparece */
@@ -779,7 +790,7 @@ body[data-split] .case-scroll .grid {
    Ordem das camadas: 1 "Designer" · 2 retrato · 3 frase da frente e textos. */
 .about {
   position: relative;                         /* referência para todas as peças */
-  height: 56.5vw;                             /* altura do cartaz: cabe num ecrã de portátil. Sobe para afastar as duas linhas */
+  height: 63.5vw;                             /* altura do cartaz, com folga para a perna do "g" não ser cortada. Sobe para afastar as duas linhas */
   margin-top: 9vw;                            /* ar depois da parede de projetos */
   overflow: hidden; overflow: clip;           /* corta as linhas enquanto entram de lado */
 }
@@ -790,36 +801,79 @@ body[data-split] .case-scroll .grid {
   line-height: 0.8; letter-spacing: -0.035em; /* letras justas, como um logótipo */
 }
 .about__back { z-index: 1; top: 0.5vw; left: -1.4vw; font-size: 23.75vw; color: #f3ebdc; }   /* atrás do retrato, no creme da lua */
-.about__front { z-index: 3; bottom: 3.8vw; font-size: 13.35vw; color: var(--accent); } /* à frente do retrato */
-[data-lang="pt"] .about__front { font-size: 9.45vw; bottom: 5vw; }     /* a frase portuguesa é mais comprida */
+.about__front { z-index: 3; bottom: 4.1vw; font-size: 13.35vw; color: var(--accent); } /* à frente do retrato */
+[data-lang="pt"] .about__front { font-size: 9.45vw; bottom: 6.1vw; }     /* a frase portuguesa é mais comprida */
 .about__link {
-  position: absolute; z-index: 3; left: 64vw; top: 37.4vw; /* a ponte, mesmo antes da frase da frente */
+  position: absolute; z-index: 3; left: 67vw; top: 43.4vw; /* a ponte, mesmo antes da frase da frente */
   font-size: 2.8vw; line-height: 1;
 }
 .about__me {
-  position: absolute; z-index: 2; bottom: -3.3vw; left: 50%; /* ao centro */
-  width: 44vw; translate: -50% 0;             /* `translate` à parte, porque o GSAP usa o `transform` */
+  position: absolute; z-index: 2; top: 12.6vw; left: 50%; /* ao centro; o cabelo tapa o fundo do "g" */
+  width: 32vw; translate: -50% 0;             /* `translate` à parte, porque o GSAP usa o `transform` */
   pointer-events: none;                       /* não atrapalha a seleção do texto */
-  -webkit-mask-image: linear-gradient(#000 84%, transparent 97%); mask-image: linear-gradient(#000 84%, transparent 97%); /* o tronco dissolve-se no fundo em vez de acabar numa linha */
+  -webkit-mask-image: linear-gradient(#000 88%, transparent 99%); mask-image: linear-gradient(#000 88%, transparent 99%); /* dissolve-se logo abaixo dos cotovelos, por trás da frase verde */
 }
+.about__cards { display: contents; }          /* no computador não conta: os textos posicionam-se no cartaz */
 .about__text {
-  position: absolute; z-index: 3; top: 23.2vw; /* entre as duas linhas grandes */
+  position: absolute; z-index: 3; top: 22.4vw; /* entre as duas linhas grandes */
   display: grid; grid-template-columns: 1fr 1fr; gap: 1.8vw; /* dois parágrafos lado a lado */
   font-size: clamp(12.5px, 1.03vw, 20px); line-height: 1.45; /* cresce com o cartaz */
 }
-.about__text--left { left: var(--pad); right: 60.5vw; }   /* do lado esquerdo até ao cabelo */
-.about__text--right { left: 64vw; right: var(--pad); }  /* do cabelo até à margem direita */
+.about__text--left { left: var(--pad); right: 67vw; }   /* do lado esquerdo até ao cabelo */
+.about__text--right { left: 67vw; right: var(--pad); }  /* do cabelo até à margem direita */
 
-/* Abaixo de 1000px não há espaço ao lado do retrato: o cartaz fica em cima e os textos por baixo. */
-@media (max-width: 1000px) {
-  .about { height: auto; margin-top: 18vw; padding: 108vw var(--pad) 0; } /* 108vw = altura do cartaz */
+/* Abaixo de 1060px não há espaço ao lado do retrato: o cartaz fica em cima e os textos por baixo. */
+@media (max-width: 1060px) {
+  .about { height: auto; margin-top: 14vw; padding: 124vw var(--pad) 0; } /* 124vw = altura do cartaz */
   .about__back { top: 0; }
-  .about__front { bottom: auto; top: 88vw; }
-  [data-lang="pt"] .about__front { bottom: auto; top: 90vw; }
-  .about__link { left: var(--pad); top: 81vw; font-size: 5.4vw; }
-  .about__me { bottom: auto; top: 1vw; width: 94vw; } /* o cabelo toca no "g", como no computador */
-  .about__text { position: relative; top: auto; left: auto; right: auto; grid-template-columns: 1fr; gap: 1.1em; font-size: var(--text-m); }
-  .about__text + .about__text { margin-top: 1.1em; }
+  .about__front { bottom: auto; top: 106vw; }
+  [data-lang="pt"] .about__front { bottom: auto; top: 108vw; }
+  .about__link { left: var(--pad); top: 98vw; font-size: 4.4vw; }
+  .about__me { top: 13vw; width: 73vw; }            /* o cabelo toca no "g", como no computador */
+  .about__text { position: relative; top: auto; left: auto; right: auto; gap: 1.8rem; font-size: var(--text-m); }
+  .about__text + .about__text { margin-top: 1.8rem; }
+}
+
+/* TELEMÓVEL — o cartaz recomposto ao alto (23-12-2026): retrato grande, frase verde em duas linhas e
+   os 4 parágrafos em cartões. TERM `scroll-snap` — ao largar, o cartão mais próximo encaixa sozinho no sítio. */
+@media (max-width: 700px) {
+  body { --side: var(--pad-mobile-content); }       /* margem lateral do rodapé nas outras páginas */
+  body[data-page="home"] { --side: calc(4vw + 5px); } /* margem lateral do About e do rodapé na home. Sobe 5px para apertar mais */
+  .about__back { left: var(--side); text-align: left; font-size: calc((100vw - 2 * var(--side)) / 4.14); } /* 4.14 = largura de "Designer" em letras: enche de margem a margem */
+  .about { margin-top: 20vw; padding: 176vw 0 0; }  /* 176vw = altura do cartaz; os cartões vão de borda a borda */
+  .about__me { top: 14.5vw; width: 97vw; }          /* de cotovelo a cotovelo, quase a largura do ecrã */
+  .about__link { left: var(--side); top: 128vw; font-size: 7vw; }
+  .about__front, [data-lang="pt"] .about__front {
+    left: var(--side); top: 136vw;                       /* por baixo dos cotovelos */
+    white-space: normal; text-align: left;          /* parte em duas linhas */
+    font-size: calc((100vw - 2 * var(--side)) / 4.8); line-height: 0.86; /* 4.8 = largura de "engineer's" em letras */
+  }
+  [data-lang="pt"] .about__front { font-size: calc((100vw - 2 * var(--side)) / 5.25); } /* "engenheiro" é mais larga do que "engineer's" */
+  .about__cards {
+    position: relative; z-index: 3;                 /* por cima do retrato */
+    display: flex; gap: 10px;                       /* lado a lado */
+    padding-inline: var(--side);                    /* o primeiro cartão alinha com a frase */
+    overflow-x: auto; overscroll-behavior-x: contain; /* arrasta para o lado sem mexer a página */
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); /* cada cartão pára alinhado à margem */
+    scrollbar-width: none;                          /* sem barra: o cartão seguinte a espreitar já convida a arrastar */
+  }
+  .about__cards::-webkit-scrollbar { display: none; } /* o mesmo para Safari antigo */
+  .about__text { display: contents; }               /* os 4 parágrafos passam a filhos diretos da fila */
+  .about__text p {
+    flex: 0 0 78vw; scroll-snap-align: start;       /* 78vw deixa ver a ponta do seguinte */
+    padding: 6vw; border-radius: 14px;
+    background: var(--panel);                       /* a mesma chapa roxa dos cartões do site */
+    font-size: var(--text-m); line-height: 1.5;
+  }
+  .about__text--right p:first-child {               /* a frase mais curta ganha o cartão verde e letra grande */
+    order: 1;                                       /* vai para o fim da fila: fecha a apresentação */
+    background: var(--accent); color: var(--bg);
+    font-size: 6.2vw; font-weight: 800; line-height: 1.12; letter-spacing: -0.01em;
+  }
+  .page-footer .pf-inner { padding-inline: var(--side); } /* alinhado com o About */
+  .quest { max-width: none; padding: 5vw; }         /* o cartão vai de margem a margem */
+  .pf-contact { height: 62px; }                     /* um pouco mais alto, para o dedo */
+  .pf-contact__label { font-size: 21px; }
 }
 
 /* ---------- Contact ---------- */
@@ -1469,7 +1523,6 @@ body[data-page="photo"] .case-nav {
   .pf-inner { padding-inline: var(--pad-mobile-content); }/* mesma margem do resto do conteúdo */
   .wall { padding-inline: var(--pad-mobile-content); }    /* mesma margem do resto do conteúdo */
   .wall.is-3d { padding: 0; }                             /* em 3D continua de borda a borda */
-  .wall.is-3d .wall__stage { height: 78svh; }             /* mais baixa que o ecrã, para sobrar página onde fazer scroll */
 
   .photography .photo-a {
     grid-column: 1 / 12;

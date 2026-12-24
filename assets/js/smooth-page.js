@@ -87,14 +87,58 @@
     film.controls = true;             // dá os controlos nativos para quem quiser ver na mesma
   }
 
-  if (sound) {
-    /* Os browsers só deixam um vídeo arrancar sozinho se estiver SEM som —
-       por isso começa `muted` no HTML e este botão liga/desliga o som. */
-    sound.addEventListener('click', () => {
-      film.muted = !film.muted;                               // troca o estado do som
-      if (!film.muted && film.paused) film.play();             // se estava parado, ligar o som também o põe a tocar
-      sound.setAttribute('aria-pressed', String(!film.muted)); // diz ao leitor de ecrã se o som está ligado
-      sound.dataset.state = film.muted ? 'off' : 'on';         // o CSS troca o texto visível a partir disto
-    });
+  if (!sound) return;
+
+  /* SOM LIGADO À ENTRADA (24-12-2026)
+     WHAT  O filme abre com som. Quem o desligar fica sem som também nos outros projetos, até fechar a aba.
+     TERM  Bloqueio de autoplay — o browser só deixa tocar com som se a pessoa já clicou no site. Quem vem
+           da home clicou no projeto, por isso costuma passar; quem abre o link direto (e quase sempre no
+           Safari) não. Nesse caso arranca sem som e liga-o ao primeiro toque, clique ou tecla.
+     TERM  `IntersectionObserver` — avisa quando o filme sai do ecrã: aí cala-se, e volta quando ele volta. */
+  const KEY = 'film-sound';                                    // onde fica guardada a escolha da pessoa
+  let want = true, inView = true;                              // quer som? o filme está à vista?
+  try { want = sessionStorage.getItem(KEY) !== 'off'; } catch (e) {} // em janela privada pode falhar: fica ligado
+
+  function paint() {                                           // põe o botão de acordo com o som real
+    const on = want && !(inView && film.muted);
+    sound.setAttribute('aria-pressed', String(on));            // diz ao leitor de ecrã se o som está ligado
+    sound.dataset.state = on ? 'on' : 'off';                   // o CSS troca o texto visível a partir disto
+  }
+  async function apply() {                                     // tenta deixar o filme como deve estar
+    film.muted = !(want && inView);
+    try { await film.play(); }
+    catch (e) {
+      if (e.name === 'NotAllowedError' && !film.muted) {       // o browser recusou o som: toca calado
+        film.muted = true;
+        film.play().catch(() => {});
+      }
+    }
+    paint();
+    return !film.muted;
+  }
+
+  const GESTURES = ['pointerup', 'keydown'];                   // o que conta como "a pessoa mexeu"; fazer scroll não conta
+  const stopWaiting = () => GESTURES.forEach((g) => removeEventListener(g, firstTouch, true));
+  async function firstTouch(e) {
+    if (sound.contains(e.target)) return;                      // o botão trata de si
+    if (await apply() || !want) stopWaiting();
+  }
+
+  sound.addEventListener('click', () => {
+    want = film.muted;                                         // estava calado: liga. Estava a tocar: desliga
+    try { sessionStorage.setItem(KEY, want ? 'on' : 'off'); } catch (e) {}
+    stopWaiting();
+    apply();
+  });
+
+  if (reduceMotion) return;                                    // menos movimento pedido: o filme nem arranca sozinho
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting === inView) return;               // nada mudou
+    inView = entry.isIntersecting;
+    if (want) apply();
+  }, { threshold: 0.15 }).observe(film);                       // 0.15 = cala-se quando só se vê 15% do filme
+  if (want) {
+    GESTURES.forEach((g) => addEventListener(g, firstTouch, true));
+    apply().then((ok) => { if (ok) { film.currentTime = 0; stopWaiting(); } }); // com som, começa do princípio
   }
 })();

@@ -226,13 +226,27 @@
     window.addEventListener('resize', updateIndicator);
   }
 
-  /* HORA DE LISBOA — só existe na nav da home (`<time data-lisbon>`). */
-  const clock = header.querySelector('[data-lisbon]');
-  if (clock) {
+  document.addEventListener('touchstart', () => {}, { passive: true });     // sem isto o Safari do iPhone ignora o `:active` do CSS
+
+  /* BOTÃO DE CONTACTO — no telemóvel não há rato: quando o botão entra no ecrã, mostra a animação uma vez. */
+  const contact = document.querySelector('.pf-contact');
+  if (contact && matchMedia('(max-width: 820px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let on, off;
+    new IntersectionObserver(([e]) => {
+      clearTimeout(on); clearTimeout(off); contact.classList.remove('is-on');
+      if (!e.isIntersecting) return;
+      on = setTimeout(() => contact.classList.add('is-on'), 500);          // espera meio segundo, para o texto se ler primeiro
+      off = setTimeout(() => contact.classList.remove('is-on'), 2600);     // 2.1s de setas e volta ao texto
+    }, { threshold: 1 }).observe(contact);
+  }
+
+  /* HORA DE LISBOA — na nav e no cartão do rodapé (`<time data-lisbon>`). */
+  const clocks = document.querySelectorAll('[data-lisbon]');
+  if (clocks.length) {
     const fmt = new Intl.DateTimeFormat('pt-PT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Lisbon' }); // certa em qualquer país
     const tick = () => {
       const now = new Date(), text = fmt.format(now);
-      if (clock.textContent !== text) clock.textContent = text;
+      clocks.forEach((clock) => { if (clock.textContent !== text) clock.textContent = text; });
       setTimeout(tick, 60050 - (now % 60000));                            // volta a acertar no minuto seguinte
     };
     tick();
