@@ -20,8 +20,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/css/style.css?v=1798124948">
-  <link rel="stylesheet" href="assets/css/nav.css?v=1798124948">
+  <link rel="stylesheet" href="assets/css/style.css?v=1798415401">
+  <link rel="stylesheet" href="assets/css/nav.css?v=1798414931">
 </head>
 <body data-page="home">
 <!-- PRELOADER — tem de ser o primeiro ficheiro do <body>: tapa a página antes de ela se ver. Para o tirar, apaga esta linha. -->
@@ -156,15 +156,15 @@
   <section class="about" id="about">
     <!-- SOBRE (23-12-2026) — uma frase em três camadas: "Designer" atrás, o retrato no meio, "engineer's head" à frente.
          Os textos vivem nos espaços entre as duas linhas. Tudo muda em lang.js (`about.*`); posições em style.css.
-         O retrato de braços cruzados (24-12-2026) foi gerado a partir de uma foto dele e impresso nas tintas do site. -->
+         O retrato de braços cruzados (24-12-2026) foi gerado a partir de uma foto dele. A cores desde 27-12-2026; a versão roxa é about-bracos-ink.webp. -->
     <h2 class="about__title">
       <span class="about__back" data-i18n="about.back">Designer</span>
       <span class="about__link" data-i18n="about.link">with an</span>
       <span class="about__front" data-i18n="about.front">engineer’s head</span>
     </h2>
-    <img class="about__me" src="assets/images/about-bracos-ink.webp?v=2" alt="Francisco Martins, arms crossed" width="1800" height="2377" loading="lazy">
-    <!-- `about__cards` só ganha caixa no telemóvel, onde os 4 parágrafos passam a cartões que se arrastam para o lado. -->
-    <div class="about__cards">
+    <img class="about__me" src="assets/images/about-bracos-cor.webp?v=5" alt="Francisco Martins, arms crossed" width="1800" height="2377" loading="lazy">
+    <!-- No telemóvel os 4 parágrafos correm como um texto só, cortado às primeiras linhas; o botão mostra o resto (main.js). -->
+    <div class="about__cards" id="about-text">
     <div class="about__text about__text--left">
       <p data-i18n="about.p1">I started out in Computer Engineering, then switched to Graphic Design and Multimedia, which I completed at ESAD.CR. That shift never erased the systems thinking I carry from engineering, and I find it useful. It shows up in my designs, from visual identity and branding to packaging and typography, and it gives me another way to perceive things.</p>
       <p data-i18n="about.p2">That technical background is a real asset today. Understanding technology from the inside gives me the confidence to navigate this new era where design and AI increasingly overlap. I use AI tools as execution assistants: they speed up the process, but they never replace creative direction.</p>
@@ -174,6 +174,7 @@
       <p data-i18n="about.p4">Outside work I split my time between piano, photography, drawing and 3D printing, more out of curiosity than as hobbies in the usual sense. I genuinely love learning new things, and that curiosity runs through everything I do, on and off the screen.</p>
     </div>
     </div>
+    <button class="about__more" type="button" aria-expanded="false" aria-controls="about-text" hidden><span class="about__open" data-i18n="about.more">Read more</span><span class="about__close" data-i18n="about.less">Read less</span></button>
   </section>
 
   <!-- ============ RODAPÉ "SKY SWAP" ============
@@ -246,8 +247,8 @@
 <script src="assets/js/vendor/ScrollTrigger.min.js?v=1798124948"></script>
 <script src="assets/js/vendor/ScrollSmoother.min.js?v=1798124948"></script>
 <script src="assets/js/nav.js?v=1798124948"></script>
-<script src="assets/js/lang.js?v=1798124948"></script>
-<script src="assets/js/works-wall.js?v=1798124948"></script>
-<script src="assets/js/main.js?v=1798124948"></script>
+<script src="assets/js/lang.js?v=1798415401"></script>
+<script src="assets/js/works-wall.js?v=1798414931"></script>
+<script src="assets/js/main.js?v=1798415401"></script>
 </body>
 </html>

@@ -325,3 +325,22 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 });
+
+/* LER MAIS (27-12-2026) — só no telemóvel: o texto do About abre e fecha. Sem JavaScript aparece inteiro.
+   As linhas à vista estão no style.css, em `.about__cards.is-short`. */
+(() => {
+  const text = document.getElementById('about-text'), more = document.querySelector('.about__more');
+  if (!text || !more) return;
+  text.classList.add('is-short');                                       // fora do telemóvel esta classe não tem estilo
+  more.hidden = false;
+  more.addEventListener('click', () => {
+    const open = more.getAttribute('aria-expanded') !== 'true';
+    const from = text.offsetHeight;
+    more.setAttribute('aria-expanded', String(open));
+    text.classList.toggle('is-short', !open);
+    const to = text.offsetHeight;
+    const done = () => { if (window.ScrollTrigger) ScrollTrigger.refresh(); }; // a página mudou de altura
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+    text.animate([{ height: `${from}px`, maxHeight: 'none', overflow: 'hidden' }, { height: `${to}px`, maxHeight: 'none', overflow: 'hidden' }], { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }).finished.then(done, done);
+  });
+})();

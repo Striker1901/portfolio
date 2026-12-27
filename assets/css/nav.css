@@ -181,7 +181,7 @@ body[data-split] .site-header[data-scrolled="true"] {
 
 .nav__links a {
   font-weight: var(--fw-body, 500);
-  font-size: var(--fs-sm, 15px);
+  font-size: var(--text-m);
   position: relative;
   display: inline-block;
   text-transform: uppercase;
@@ -256,7 +256,7 @@ body[data-split] .site-header[data-scrolled="true"] {
   .nav__id { display: grid; flex: 1 1 0; justify-items: start; line-height: 1.2; } /* `flex: 1 1 0` igual ao .nav__side: deixa os links mesmo ao centro */
   body[data-page] .site-header .nav__id { pointer-events: none; }  /* a caixa do nome estica até aos links; assim só o texto é clicável... */
   .nav__id > * { pointer-events: auto; }                                  /* ...e o resto deixa arrastar a parede */
-  .nav__id strong { font-size: 18px; font-weight: 800; }                  /* o nome, a peça mais forte da linha */
+  .nav__id strong { font-size: var(--text-l); font-weight: 800; }                  /* o nome, a peça mais forte da linha */
   .nav__id span, .nav__place { font-size: var(--text-s); color: rgb(242 242 242 / 0.72); } /* informação secundária */
   body[data-page] .nav__drawer { margin-left: 0; }
   body[data-page] .nav__links .nav__home { display: none; }                                      /* o nome já faz de Home */
@@ -280,7 +280,7 @@ body[data-split] .site-header[data-scrolled="true"] {
   background: var(--c-accent, #2563EB);
   color: var(--c-on-accent, #FFFFFF);
   font-weight: var(--fw-body, 500);
-  font-size: var(--fs-sm, 15px);
+  font-size: var(--text-m);
   line-height: 1; /* remove o espaçamento herdado do body (1.45) — a PP Telegraf tem uma proporção ascent/descent diferente da fonte da SOLITSU, por isso herdar o line-height do body deixava o texto visivelmente desalinhado dentro da pílula */
   text-transform: uppercase;
   transition: background-color var(--dur-micro, 150ms) var(--ease-out, cubic-bezier(.16,1,.3,1));
@@ -335,7 +335,7 @@ body[data-split] .site-header[data-scrolled="true"] {
   border: 0;
   background: none;
   font-weight: var(--fw-body, 500);
-  font-size: var(--fs-sm, 15px);
+  font-size: var(--text-m);
   text-transform: uppercase;
   color: var(--c-fg, #17140F);
   cursor: pointer;

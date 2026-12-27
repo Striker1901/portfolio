@@ -37,6 +37,7 @@ const I18N = {
       hint: 'Drag to explore',                     // dica no canto da parede de projetos
     },
     about: {
+      more: 'Read more', less: 'Read less', // botão do texto, só no telemóvel
       back: 'Designer', link: 'with an', front: 'engineer’s head', // a frase grande: atrás, ponte, à frente
       p1: "I started out in Computer Engineering, then switched to Graphic Design and Multimedia, which I completed at ESAD.CR. That shift never erased the systems thinking I carry from engineering, and I find it useful. It shows up in my designs, from visual identity and branding to packaging and typography, and it gives me another way to perceive things.",
       p2: "That technical background is a real asset today. Understanding technology from the inside gives me the confidence to navigate this new era where design and AI increasingly overlap. I use AI tools as execution assistants: they speed up the process, but they never replace creative direction.",
@@ -160,6 +161,7 @@ const I18N = {
       hint: 'Arrasta para explorar',
     },
     about: {
+      more: 'Ler mais', less: 'Ler menos', // botão do texto, só no telemóvel
       back: 'Designer', link: 'com', front: 'cabeça de engenheiro',
       p1: 'Comecei o percurso académico em Engenharia Informática, mas mudei para Design Gráfico e Multimédia, curso que terminei na ESAD.CR. Essa mudança nunca apagou a lógica de sistema que trago da engenharia, e considero-a útil — está presente nos meus designs, de identidade visual e branding a packaging e tipografia, e dá-me uma outra forma de perceber as coisas.',
       p2: 'Esse background técnico é hoje uma vantagem concreta. Perceber tecnologia por dentro dá-me confiança para navegar esta nova era em que design e IA se cruzam cada vez mais. Uso ferramentas de IA como assistentes de execução: aceleram o processo, mas nunca substituem a direção criativa.',

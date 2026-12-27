@@ -76,13 +76,13 @@
 
   --font: "PP Telegraf", -apple-system, BlinkMacSystemFont, sans-serif; /* stack de fallback do sistema caso a PP Telegraf falhe a carregar; "Inter" saiu porque nunca esteve realmente ligada */
 
-  --text-xs: 11px;
-  --text-s: 13px;
-  --text-m: 15px;
-  --text-l: 18px;
-
-  --num: clamp(44px, 5vw, 76px);          /* index numbers */
-  --display: clamp(40px, 8.2vw, 124px);   /* hero / display lines */
+  /* ESCALA TIPOGRÁFICA (27-12-2026) — cada tamanho é o anterior × 1,25 e tem uma só função. Não inventar valores entre eles.
+     Fora da escala: "Designer", "engineer's head" e o número do preloader, que crescem com o ecrã, e as letras dos specimens. */
+  --text-s: 13px;    /* etiquetas, legendas, créditos */
+  --text-m: 16px;    /* texto, links, menu */
+  --text-l: 20px;    /* botões e títulos pequenos */
+  --text-xl: 31px;   /* nome no cartão de contacto */
+  --text-xxl: 49px;  /* "with an" e números da fotografia */
 
   --gap: 1rem;
   --pad: 1.6rem; /* margem lateral do site — era 2rem/--sp-8 da SOLITSU, apertada -20% a pedido do Francisco (14-09-2026) */
@@ -160,7 +160,7 @@ ul {
 
 /* ---------- Labels / small type ---------- */
 .label {
-  font-size: var(--text-xs);
+  font-size: var(--text-s);
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -184,7 +184,7 @@ ul {
 .load__count {
   position: absolute; right: var(--pad); bottom: var(--pad); /* canto de baixo, à direita */
   color: #f3ebdc;                             /* o creme de "Designer" */
-  font-size: clamp(44px, 5vw, 96px); font-weight: 800; line-height: 0.8; letter-spacing: -0.035em; /* sobe 5vw para o aumentar */
+  font-size: clamp(56px, 6.25vw, 120px); font-weight: 800; line-height: 0.8; letter-spacing: -0.035em; /* sobe 6.25vw para o aumentar */
   font-variant-numeric: tabular-nums;         /* algarismos da mesma largura: o número não treme */
 }
 
@@ -266,14 +266,14 @@ ul {
   padding-inline: var(--pad);                 /* mesma margem lateral do site */
   margin-bottom: 2.5rem;                      /* distância à paisagem */
 }
-/* CARTÃO DE MISSÃO — a chapa roxa e o canto dos cartões do About, com o contorno verde dos projetos. */
+/* CARTÃO DE MISSÃO — preto com grão fino (27-12-2026), o canto dos cartões do About e o contorno verde dos projetos. */
 .quest {
   width: 100%; max-width: 420px;              /* enche a coluna até este limite */
   padding: 1.6rem;                            /* ar por dentro */
   border: 1.5px solid var(--accent); border-radius: 14px;
-  background: var(--panel);
+  background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .92 0 0 0 0 .86 1.5 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.22'/%3E%3C/svg%3E"); /* preto + grão creme que se repete sem emenda. A força é o opacity='.22' perto do fim: sobe para mais grão */
 }
-.quest__name { color: var(--ink); font-size: clamp(1.6rem, 2.6cqw, 1.9rem); font-weight: 800; line-height: 1.1; }
+.quest__name { color: var(--ink); font-size: var(--text-xl); font-weight: 800; line-height: 1.1; }
 .quest__list { display: grid; gap: 0.7rem; margin: 1.6rem 0; padding: 0; list-style: none; font-size: var(--text-m); }
 .quest__list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; } /* nome à esquerda, valor à direita; se não couber, desce */
 .quest__list a, .quest__list time { color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -285,13 +285,13 @@ ul {
   container-type: inline-size;                /* liga a medição do `cqw` */
   position: relative; display: grid; align-items: center;
   height: 58px;                               /* altura do botão */
-  border-radius: 14px; background: var(--deep); /* barra escura, com o canto dos cartões */
+  border-radius: 14px; background: #000; /* barra preta lisa, com o canto dos cartões */
   -webkit-tap-highlight-color: transparent;   /* sem o clarão cinzento do telemóvel */
 }
 .pf-contact, .page-footer .pf-contact:hover { color: var(--ink); }
 .pf-contact__label {
   padding-left: calc((100cqw - 8px) / var(--n, 7)); /* centra o texto no espaço que sobra ao lado da peça */
-  font-size: 18px; font-weight: 800; line-height: 1; text-align: center; white-space: nowrap;
+  font-size: var(--text-l); font-weight: 800; line-height: 1; text-align: center; white-space: nowrap;
   translate: 0 1.5px;                         /* a letra assenta alta nesta fonte: desce até ao centro */
   transition: opacity 0.25s 0.15s;            /* volta depois de a peça recuar */
 }
@@ -336,15 +336,34 @@ ul {
   font-size: var(--text-s);                   /* tamanho pequeno do site */
 }
 .pf-land, .pf-land img { display: block; width: 100%; height: auto; } /* de borda a borda, sem deformar */
+.pf-land { display: none; }                   /* ILUSTRAÇÃO ESCONDIDA POR AGORA (27-12-2026). Apaga esta linha para ela voltar; as imagens e o HTML continuam no sítio */
 
-/* A partir de 760px de rodapé: marca à esquerda, três listas à direita. */
+/* Rodapé estreito (telemóvel): cartão, listas e só depois os créditos, um por baixo do outro. */
+@container (max-width: 759.98px) {
+  .pf-brand { display: contents; }
+  .pf-meta { order: 1; margin: 0; }           /* © e, por baixo, "Designed & built" */
+}
+
+/* A partir de 760px de rodapé: cartão à esquerda e as três listas nas mesmas 16 colunas do site (27-12-2026).
+   Cada lista ocupa 2 colunas, com 1 coluna vazia entre elas: 9–10, 12–13 e 15–16.
+   TERM `subgrid` — a lista de links usa as colunas do rodapé em vez de criar as suas. */
 @container (min-width: 760px) {
-  .pf-inner { grid-template-columns: 1fr 1.4fr; grid-template-rows: 1fr auto; row-gap: 1.5rem; } /* sobe 1.4 para dar mais largura às listas */
+  .pf-inner { grid-template-columns: repeat(16, minmax(0, 1fr)); grid-template-rows: 1fr auto; gap: 1.5rem var(--gap); }
   .pf-brand { display: contents; }                    /* o cartão e os créditos passam a lugares próprios da grelha */
-  .quest { grid-row: 1 / 3; }                         /* o cartão ocupa a coluna esquerda toda */
-  .pf-meta { grid-area: 2 / 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 2rem; margin: 0; } /* por baixo das listas, à altura da base do cartão */
-  .pf-nav { grid-area: 1 / 2; align-content: start; grid-template-columns: repeat(3, auto); justify-content: space-between; } /* três listas lado a lado */
-  .pf-nav > :first-child { grid-row: auto; }          /* aqui já não precisa de duas linhas */
+  .quest { grid-row: 1 / 3; grid-column: 1 / 8; max-width: none; } /* o cartão enche as colunas 1 a 7; a 8 fica vazia */
+  .pf-meta { grid-area: 2 / 9 / 3 / 17; grid-template-columns: subgrid; gap: 0 var(--gap); margin: 0; white-space: nowrap; } /* por baixo das listas, à altura da base do cartão */
+  .pf-meta > :first-child { grid-column: 1 / 4; }     /* © alinhado com Projects */
+  .pf-meta > :last-child { grid-column: 4 / 9; }      /* "Designed & built" alinhado com Pages */
+  .pf-nav { grid-area: 1 / 9 / 2 / 17; align-content: start; grid-template-columns: subgrid; column-gap: var(--gap); } /* da coluna 9 à 16 */
+  .pf-nav > * { grid-row: 1; }                        /* as três na mesma linha */
+  .pf-nav > :nth-child(1) { grid-column: 1 / 3; white-space: nowrap; }     /* Projects: colunas 9 e 10 */
+  .pf-nav > :nth-child(2) { grid-column: 4 / 6; }     /* Pages: colunas 12 e 13 */
+  .pf-nav > :nth-child(3) { grid-column: 7 / 9; }     /* Social: colunas 15 e 16 */
+}
+
+/* Nas páginas de projeto a coluna que desliza já traz a margem: sem isto o rodapé ficava 26px para dentro da grelha. */
+@media (min-width: 811px) {
+  body[data-split] .case-scroll .pf-inner { padding-inline: 0; }
 }
 
 /* ---------- Cookie consent banner ---------- */
@@ -397,6 +416,7 @@ ul {
   padding: 0;
   font: inherit;
   color: inherit;
+  text-align: left;                           /* se partir em duas linhas, não centra */
   cursor: pointer;
 }
 .pf-cookie-settings:hover { color: var(--accent); }
@@ -442,7 +462,7 @@ ul {
   padding-inline: 0.6rem;             /* respiro interno dos lados — separado do de cima/baixo para poder ajustar a altura sem alargar o cartão */
   border: 1px solid var(--line);      /* contorno ténue — é o que separa o cartão do fundo quase preto da página */
   border-radius: 10px;                /* cantos arredondados, um pouco menores que os 12px das imagens grandes */
-  background: var(--panel);                /* mesmo cinzento da pastilha da nav — o cartão lê-se como "chapa" sobre o fundo #0d0d0d */
+  background: #000;                   /* preto, igual à página: só o contorno desenha o cartão (27-12-2026, era o roxo de --panel) */
   color: var(--ink);                  /* cor de texto base; a descrição baixa para --muted mais abaixo */
   text-decoration: none;              /* tira o sublinhado do link — o cartão inteiro já se lê como clicável */
   transition: border-color 0.35s var(--ease), background 0.35s var(--ease); /* suaviza o hover; baixa os tempos para uma reacção mais seca */
@@ -450,7 +470,7 @@ ul {
 
 .rail-card:hover {
   border-color: var(--accent);        /* o contorno acende-se com o acento no hover */
-  background: #2f1a4d;                /* chapa ligeiramente mais clara, para o cartão "subir" sem precisar de sombra */
+  background: #141414;                /* cinza quase preto, para o cartão "subir" sem precisar de sombra */
 }
 
 .rail-card:hover .rail-title {
@@ -490,7 +510,7 @@ ul {
   border: 1px solid var(--line);      /* contorno ténue (13-09-2026) — as outras marcas são fotos/logos com aresta própria; esta é uma cor lisa e ficava sem definição nenhuma contra o `#141414` do cartão, ainda mais dimmed a 55% quando `is-current` */
   color: #64ff00;                     /* verde da própria Litet Snitt (não o laranja do site) — o mesmo do specimen animado */
   font-family: "LitetSnitt-Regular", sans-serif; /* a webfont self-hosted; o sans-serif só aparece no instante antes de ela carregar */
-  font-size: 22px;                    /* tamanho do "Aa" dentro do quadrado de 48px — sobe/desce para a letra encher mais ou menos */
+  font-size: var(--text-l);                    /* tamanho do "Aa" dentro do quadrado de 48px — sobe/desce para a letra encher mais ou menos */
   line-height: 1;                     /* tira a entrelinha extra que desalinharia a letra do centro */
 }
 
@@ -515,7 +535,7 @@ ul {
 /* TERM  `-webkit-line-clamp` corta o texto num número exacto de linhas e põe "…"
          no fim; precisa do trio display/-webkit-box-orient/overflow para funcionar. */
 .rail-disc {
-  font-size: var(--text-s);           /* era var(--text-xs) 11px — subiu para 13px a pedido do Francisco 14-09-2026; .rail-title continua var(--text-m), a hierarquia mantém-se */
+  font-size: var(--text-s);           /* era var(--text-s) 11px — subiu para 13px a pedido do Francisco 14-09-2026; .rail-title continua var(--text-m), a hierarquia mantém-se */
   color: var(--muted);                /* cinzento: secundário face ao nome */
   line-height: 1.35;                  /* entrelinha um pouco mais aberta, por ser texto corrido curto */
   display: -webkit-box;               /* modo de caixa antigo do WebKit — é o único em que o line-clamp pega */
@@ -528,7 +548,7 @@ ul {
          perceber onde se está no conjunto) mas deixa de ser um link. */
 .rail-card.is-current {
   border-color: var(--accent);        /* contorno verde permanente — marca a posição actual sem precisar de texto extra */
-  background: #2f1a4d;                /* chapa um pouco mais clara que a dos outros, para se destacar parado */
+  background: #141414;                /* cinza quase preto, mais claro que o dos outros, para se destacar parado */
   cursor: default;                    /* cursor normal: sinaliza que não há nada para clicar */
 }
 
@@ -805,7 +825,7 @@ body[data-split] .case-scroll .grid {
 [data-lang="pt"] .about__front { font-size: 9.45vw; bottom: 6.1vw; }     /* a frase portuguesa é mais comprida */
 .about__link {
   position: absolute; z-index: 3; left: 67vw; top: 43.4vw; /* a ponte, mesmo antes da frase da frente */
-  font-size: 2.8vw; line-height: 1;
+  font-size: var(--text-xxl); line-height: 1;
 }
 .about__me {
   position: absolute; z-index: 2; top: 12.6vw; left: 50%; /* ao centro; o cabelo tapa o fundo do "g" */
@@ -814,66 +834,72 @@ body[data-split] .case-scroll .grid {
   -webkit-mask-image: linear-gradient(#000 88%, transparent 99%); mask-image: linear-gradient(#000 88%, transparent 99%); /* dissolve-se logo abaixo dos cotovelos, por trás da frase verde */
 }
 .about__cards { display: contents; }          /* no computador não conta: os textos posicionam-se no cartaz */
+.about__more { display: none; }               /* "Ler mais": só no telemóvel */
 .about__text {
   position: absolute; z-index: 3; top: 22.4vw; /* entre as duas linhas grandes */
   display: grid; grid-template-columns: 1fr 1fr; gap: 1.8vw; /* dois parágrafos lado a lado */
-  font-size: clamp(12.5px, 1.03vw, 20px); line-height: 1.45; /* cresce com o cartaz */
+  font-size: var(--text-m); line-height: 1.45;
 }
 .about__text--left { left: var(--pad); right: 67vw; }   /* do lado esquerdo até ao cabelo */
 .about__text--right { left: 67vw; right: var(--pad); }  /* do cabelo até à margem direita */
 
-/* Abaixo de 1060px não há espaço ao lado do retrato: o cartaz fica em cima e os textos por baixo. */
-@media (max-width: 1060px) {
+/* Portáteis: as colunas ao lado do retrato são estreitas, por isso o texto e a ponte descem um degrau na escala. */
+@media (max-width: 1439px) {
+  .about__text { font-size: var(--text-s); }
+  .about__link { font-size: var(--text-xl); }
+}
+
+/* Abaixo de 1180px não há espaço ao lado do retrato: o cartaz fica em cima e os textos por baixo. */
+@media (max-width: 1180px) {
   .about { height: auto; margin-top: 14vw; padding: 124vw var(--pad) 0; } /* 124vw = altura do cartaz */
   .about__back { top: 0; }
   .about__front { bottom: auto; top: 106vw; }
   [data-lang="pt"] .about__front { bottom: auto; top: 108vw; }
-  .about__link { left: var(--pad); top: 98vw; font-size: 4.4vw; }
+  .about__link { left: var(--pad); top: 98vw; font-size: var(--text-xl); }
   .about__me { top: 13vw; width: 73vw; }            /* o cabelo toca no "g", como no computador */
   .about__text { position: relative; top: auto; left: auto; right: auto; gap: 1.8rem; font-size: var(--text-m); }
   .about__text + .about__text { margin-top: 1.8rem; }
 }
 
 /* TELEMÓVEL — o cartaz recomposto ao alto (23-12-2026): retrato grande, frase verde em duas linhas e
-   os 4 parágrafos em cartões. TERM `scroll-snap` — ao largar, o cartão mais próximo encaixa sozinho no sítio. */
+   os 4 parágrafos num texto só, com "Ler mais". */
 @media (max-width: 700px) {
   body { --side: var(--pad-mobile-content); }       /* margem lateral do rodapé nas outras páginas */
   body[data-page="home"] { --side: calc(4vw + 5px); } /* margem lateral do About e do rodapé na home. Sobe 5px para apertar mais */
   .about__back { left: var(--side); text-align: left; font-size: calc((100vw - 2 * var(--side)) / 4.14); } /* 4.14 = largura de "Designer" em letras: enche de margem a margem */
-  .about { margin-top: 20vw; padding: 176vw 0 0; }  /* 176vw = altura do cartaz; os cartões vão de borda a borda */
+  .about { margin-top: 20vw; padding: 176vw 0 0; }  /* 176vw = altura do cartaz */
   .about__me { top: 14.5vw; width: 97vw; }          /* de cotovelo a cotovelo, quase a largura do ecrã */
-  .about__link { left: var(--side); top: 128vw; font-size: 7vw; }
+  .about__link { left: var(--side); top: 128vw; font-size: var(--text-xl); }
   .about__front, [data-lang="pt"] .about__front {
     left: var(--side); top: 136vw;                       /* por baixo dos cotovelos */
     white-space: normal; text-align: left;          /* parte em duas linhas */
     font-size: calc((100vw - 2 * var(--side)) / 4.8); line-height: 0.86; /* 4.8 = largura de "engineer's" em letras */
   }
   [data-lang="pt"] .about__front { font-size: calc((100vw - 2 * var(--side)) / 5.25); } /* "engenheiro" é mais larga do que "engineer's" */
-  .about__cards {
-    position: relative; z-index: 3;                 /* por cima do retrato */
-    display: flex; gap: 10px;                       /* lado a lado */
-    padding-inline: var(--side);                    /* o primeiro cartão alinha com a frase */
-    overflow-x: auto; overscroll-behavior-x: contain; /* arrasta para o lado sem mexer a página */
-    scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); /* cada cartão pára alinhado à margem */
-    scrollbar-width: none;                          /* sem barra: o cartão seguinte a espreitar já convida a arrastar */
+  /* Um texto só (27-12-2026): os 4 parágrafos correm seguidos. O main.js corta-o às primeiras linhas e o botão mostra o resto. */
+  .about__cards { display: block; position: relative; z-index: 3; padding-inline: var(--side); font-size: var(--text-m); line-height: 1.5; } /* por cima do retrato, alinhado com a frase */
+  .about__text { display: contents; }
+  .about__text p { display: inline; }
+  .about__cards.is-short {
+    max-height: calc(7 * 1.5em); overflow: hidden;  /* 7 linhas à vista. Muda o 7 para mostrar mais ou menos */
+    -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); /* a última linha desvanece: há mais para ler */
   }
-  .about__cards::-webkit-scrollbar { display: none; } /* o mesmo para Safari antigo */
-  .about__text { display: contents; }               /* os 4 parágrafos passam a filhos diretos da fila */
-  .about__text p {
-    flex: 0 0 78vw; scroll-snap-align: start;       /* 78vw deixa ver a ponta do seguinte */
-    padding: 6vw; border-radius: 14px;
-    background: var(--panel);                       /* a mesma chapa roxa dos cartões do site */
-    font-size: var(--text-m); line-height: 1.5;
+  .about__more {
+    display: inline-flex; align-items: center; gap: 0.6em;
+    position: relative; z-index: 3; margin: 6px 0 0 var(--side); padding: 10px 0; /* o padding dá área ao dedo */
+    background: none; border: 0; color: var(--accent); font: 800 var(--text-m)/1.5 var(--font); cursor: pointer;
   }
-  .about__text--right p:first-child {               /* a frase mais curta ganha o cartão verde e letra grande */
-    order: 1;                                       /* vai para o fim da fila: fecha a apresentação */
-    background: var(--accent); color: var(--bg);
-    font-size: 6.2vw; font-weight: 800; line-height: 1.12; letter-spacing: -0.01em;
+  .about__more[hidden] { display: none; }
+  .about__more::after {                             /* a seta: aponta para baixo e vira ao abrir */
+    content: ""; width: 8px; height: 8px; margin-top: -4px;
+    border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate 0.3s var(--ease), margin 0.3s var(--ease);
   }
+  .about__more[aria-expanded="true"]::after { rotate: 225deg; margin-top: 5px; }
+  .about__more[aria-expanded="true"] .about__open, .about__more[aria-expanded="false"] .about__close { display: none; }
+  body[data-page="home"] .page-footer { padding-top: 36px; } /* do texto ao cartão de contacto */
   .page-footer .pf-inner { padding-inline: var(--side); } /* alinhado com o About */
   .quest { max-width: none; padding: 5vw; }         /* o cartão vai de margem a margem */
   .pf-contact { height: 62px; }                     /* um pouco mais alto, para o dedo */
-  .pf-contact__label { font-size: 21px; }
 }
 
 /* ---------- Contact ---------- */
@@ -926,7 +952,7 @@ body[data-split] .case-scroll .grid {
 
 .case-hero .work-no {
   grid-column: 1 / 3;
-  font-size: var(--num);
+  font-size: var(--text-xxl);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -996,7 +1022,7 @@ body[data-split] .case-scroll .grid {
 }
 
 /* WHAT  "OBJECTIVE"/"FINAL PROPOSAL" maiores (13-09-2026) — pedido do Francisco.
-   TERM  `var(--text-m)` (15px) em vez do `var(--text-xs)` (11px) herdado da
+   TERM  `var(--text-m)` (15px) em vez do `var(--text-s)` (11px) herdado da
          `.label` genérica — token já existente, não um valor novo inventado.
          Esta regra é agora a única coisa que usa `.case-text .label`: o
          Contexto e a ficha Disciplina/Para/Âmbito foram removidos de todas as
@@ -1333,7 +1359,7 @@ body[data-split] .case-text + .case-images {
 
 .img-caption {
   margin-top: 0.7em;
-  font-size: var(--text-xs);
+  font-size: var(--text-s);
   color: var(--muted);
 }
 
@@ -1425,7 +1451,7 @@ body[data-page="photo"] .case-nav {
 
 .photo-entry .work-no {
   grid-column: 1 / 3;
-  font-size: var(--num);
+  font-size: var(--text-xxl);
   font-weight: 800;
   line-height: 1;
 }
@@ -1473,7 +1499,6 @@ body[data-page="photo"] .case-nav {
 
 @media (max-width: 810px) {
   :root {
-    --num: 40px;
     --pad: 0.8rem; /* margem lateral em ecrãs pequenos — era 1rem/--sp-4 da SOLITSU, apertada -20% junto com o valor de desktop (14-09-2026) */
     --pad-mobile-content: 10px; /* margem lateral do CONTEÚDO em telemóvel (15-09-2026, pedido do Francisco) — era 5px, +5px a pedido dele na mesma sessão. Token à parte de `--pad`, de propósito: `--pad` também é lido em nav.css para o padding interno da nav (logo/hambúrguer), e o Francisco confirmou que a nav fica tal como está, não encolhe também. Só as regras de conteúdo abaixo (`.grid`, a rail, o banner de cookies) passam a usar este token novo. */
   }
@@ -1523,6 +1548,9 @@ body[data-page="photo"] .case-nav {
   .pf-inner { padding-inline: var(--pad-mobile-content); }/* mesma margem do resto do conteúdo */
   .wall { padding-inline: var(--pad-mobile-content); }    /* mesma margem do resto do conteúdo */
   .wall.is-3d { padding: 0; }                             /* em 3D continua de borda a borda */
+  .wall.is-3d .tile__screen { margin-bottom: 0.4rem; }    /* ecrãs pequenos: nome mais perto da imagem */
+  .wall.is-3d .tile__name { font-size: var(--text-s); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* uma linha só */
+  .wall.is-3d .tile__disc { display: none; }              /* a disciplina não cabe a 13px: no telemóvel fica só o nome */
 
   .photography .photo-a {
     grid-column: 1 / 12;
@@ -1934,7 +1962,7 @@ body[data-page="photo"] .case-nav {
   background: rgba(0,0,0,.55);              /* fundo escuro translúcido para ler por cima de qualquer frame */
   color: #fff;                              /* texto branco */
   font: inherit;                            /* usa a fonte do site (PP Telegraf), não a do sistema */
-  font-size: 12px;                          /* texto pequeno, tipo etiqueta */
+  font-size: var(--text-s);                          /* texto pequeno, tipo etiqueta */
   letter-spacing: .04em;                    /* ligeiro espaçamento, igual às outras etiquetas */
   text-transform: uppercase;                /* em maiúsculas, como as `.label` do site */
   cursor: pointer;                          /* mão ao passar por cima */
